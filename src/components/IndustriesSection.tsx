@@ -74,7 +74,7 @@ export const IndustriesSection: React.FC = () => {
           transition={{ duration: 0.7, ease: smoothEase }}
           className="text-center max-w-3xl mx-auto mb-12 sm:mb-14"
         >
-          <div className="inline-block px-3 py-1 rounded bg-burgundy-50 border border-burgundy-100 text-burgundy text-xs font-semibold tracking-wider uppercase mb-3">
+          <div className="inline-block px-3 py-1 rounded bg-burgundy/10 border border-burgundy/20 text-burgundy text-xs font-semibold tracking-wider uppercase mb-3">
             SECTORS WE SERVE
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight mb-4">
@@ -107,8 +107,8 @@ export const IndustriesSection: React.FC = () => {
                 }}
                 className="w-[82vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 md:shrink snap-center md:snap-align-none flex flex-col"
               >
-                <div className="p-6 rounded-xl border border-surface-border bg-surface-light hover:bg-white hover:border-burgundy-300 hover:shadow-card transition-all duration-300 text-left group h-full flex flex-col">
-                  <div className="w-12 h-12 rounded-lg bg-burgundy-50 border border-burgundy-100 flex items-center justify-center text-burgundy mb-4 group-hover:bg-burgundy group-hover:text-white transition-colors duration-200">
+                <div className="p-6 rounded-xl border border-surface-border bg-surface-light hover:bg-white hover:border-burgundy/40 hover:shadow-card transition-all duration-300 text-left group h-full flex flex-col">
+                  <div className="w-12 h-12 rounded-lg bg-burgundy/10 border border-burgundy/20 flex items-center justify-center text-burgundy mb-4 group-hover:bg-burgundy group-hover:text-white transition-colors duration-200">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 className="text-lg font-bold text-navy mb-2 group-hover:text-burgundy transition-colors">
@@ -134,7 +134,7 @@ export const IndustriesSection: React.FC = () => {
             }}
             className="w-[82vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 md:shrink snap-center md:snap-align-none flex flex-col"
           >
-            <div className="p-6 rounded-xl border border-dashed border-burgundy/40 bg-burgundy-50/50 flex flex-col justify-between text-left h-full">
+            <div className="p-6 rounded-xl border border-dashed border-burgundy/40 bg-burgundy/5 flex flex-col justify-between text-left h-full">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-burgundy block mb-2">
                   OEM &amp; Custom Solutions
@@ -144,7 +144,7 @@ export const IndustriesSection: React.FC = () => {
                   We develop tailored curing curves, specific densities, and proprietary viscosity profiles for bulk distributors and commercial manufacturers.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-burgundy-100 flex items-center gap-2 text-xs font-semibold text-burgundy">
+              <div className="mt-4 pt-3 border-t border-burgundy/20 flex items-center gap-2 text-xs font-semibold text-burgundy">
                 <Check className="w-4 h-4 text-burgundy shrink-0" />
                 <span>Direct factory consultation available</span>
               </div>

@@ -14,7 +14,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
   onSelectProduct,
   onRequestQuote,
 }) => {
-  const [showAll, setShowAll] = useState(false);
+  const [showAll, setShowAll] = useState(true);
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -94,7 +94,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
           <div className="hidden md:block flex-shrink-0 pt-2 md:pt-0">
             <button
               onClick={() => setShowAll(!showAll)}
-              className="group inline-flex items-center gap-2 text-sm font-bold text-burgundy hover:text-burgundy-800 transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy rounded-full"
+              className="group inline-flex items-center gap-2 text-sm font-bold text-burgundy hover:text-burgundy/80 transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy rounded-full"
             >
               <span>{showAll ? 'Show Featured Only' : 'View All Products'}</span>
               {showAll ? (

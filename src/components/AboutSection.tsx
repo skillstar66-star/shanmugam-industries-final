@@ -29,10 +29,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onRequestQuote }) =>
             transition={{ duration: 0.8, delay: 0.15, ease: smoothEase }}
             className="lg:col-span-6 space-y-6 text-left"
           >
-            {/* Eyebrow: ── ABOUT SHANMUGAM INDUSTRIES ── */}
+            {/* Eyebrow: ── ABOUT SHANMUGAM INDUSTRIES™ ── */}
             <div className="inline-flex items-center gap-2.5 text-burgundy font-bold text-xs uppercase tracking-widest">
               <span className="w-8 h-[1.5px] bg-burgundy rounded-full" />
-              <span>ABOUT SHANMUGAM INDUSTRIES</span>
+              <span>ABOUT SHANMUGAM INDUSTRIES&trade;</span>
               <span className="w-8 h-[1.5px] bg-burgundy rounded-full" />
             </div>
 
@@ -45,7 +45,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onRequestQuote }) =>
 
             {/* Paragraph 1 */}
             <p className="text-sm sm:text-base text-body leading-relaxed">
-              At <strong className="text-navy font-bold">Shanmugam Industries</strong>, we specialize in formulating high-performance automotive body fillers, metallic pastes, and specialty surface compounds engineered to deliver exceptional adhesion, rapid sanding, and lasting surface perfection.
+              At <strong className="text-navy font-bold">Shanmugam Industries&trade;</strong>, we specialize in formulating high-performance automotive body fillers, metallic pastes, and specialty surface compounds engineered to deliver exceptional adhesion, rapid sanding, and lasting surface perfection.
             </p>
 
             {/* Paragraph 2 */}
@@ -57,7 +57,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onRequestQuote }) =>
             <div className="space-y-4 pt-2">
               {/* Pillar 1: Our Mission */}
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-full border-2 border-burgundy/25 bg-burgundy-50/70 flex items-center justify-center flex-shrink-0 text-burgundy shadow-2xs mt-0.5">
+                <div className="w-11 h-11 rounded-full border-2 border-burgundy/25 bg-burgundy/10 flex items-center justify-center flex-shrink-0 text-burgundy shadow-2xs mt-0.5">
                   <Target className="w-5 h-5 text-burgundy" />
                 </div>
                 <div className="border-l-2 border-burgundy/30 pl-4 py-0.5">
@@ -70,7 +70,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onRequestQuote }) =>
 
               {/* Pillar 2: Formulation Standard */}
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-full border-2 border-burgundy/25 bg-burgundy-50/70 flex items-center justify-center flex-shrink-0 text-burgundy shadow-2xs mt-0.5">
+                <div className="w-11 h-11 rounded-full border-2 border-burgundy/25 bg-burgundy/10 flex items-center justify-center flex-shrink-0 text-burgundy shadow-2xs mt-0.5">
                   <FlaskConical className="w-5 h-5 text-burgundy" />
                 </div>
                 <div className="border-l-2 border-burgundy/30 pl-4 py-0.5">
@@ -87,9 +87,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onRequestQuote }) =>
               <button
                 type="button"
                 onClick={onRequestQuote}
-                className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-burgundy hover:bg-burgundy-dark text-white font-bold text-sm sm:text-base rounded-full shadow-md hover:shadow-xl transition-all duration-200 active:scale-[0.98] group"
+                className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-burgundy hover:bg-burgundy/90 text-white font-bold text-sm sm:text-base rounded-full shadow-md hover:shadow-xl transition-all duration-200 active:scale-[0.98] group"
               >
-                <span>Partner With Shanmugam Industries</span>
+                <span>Partner With Shanmugam Industries&trade;</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
             </div>
@@ -107,7 +107,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onRequestQuote }) =>
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-white group">
               <img
                 src="/images/about-chemist-showcase.jpg"
-                alt="Shanmugam Industries Chemist evaluating 2K body filler and metal paste formulation in clean laboratory"
+                alt="Shanmugam Industries™ Chemist evaluating 2K body filler and metal paste formulation in clean laboratory"
                 className="w-full h-auto object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
                 loading="lazy"
               />
@@ -120,8 +120,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onRequestQuote }) =>
 
               {/* Bottom Caption Overlay */}
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/40 to-transparent p-5 sm:p-6 text-white">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-burgundy-200 block">
-                  Shanmugam 2K Body Filler &bull; Metal Paste &bull; Hardener
+                <span className="text-[11px] font-bold uppercase tracking-wider text-white/85 block">
+                  Shanmugam&trade; 2K Body Filler &bull; Metal Paste &bull; Hardener
                 </span>
                 <p className="text-xs sm:text-sm font-semibold text-slate-100 mt-1 leading-snug">
                   Precision-calibrated chemical mixing reactors ensuring smooth spreadability and reliable cure kinetics.

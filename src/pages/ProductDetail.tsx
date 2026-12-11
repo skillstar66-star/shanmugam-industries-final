@@ -17,6 +17,7 @@ import {
   HelpCircle
 } from 'lucide-react';
 import { ALL_PRODUCTS } from '../data/productsData';
+import { CONTACT_INFO, getWhatsAppUrl } from '../data/contactInfo';
 import { HowToUseSection } from '../components/HowToUseSection';
 
 interface ProductDetailPageProps {
@@ -42,7 +43,7 @@ export const ProductDetail: React.FC<ProductDetailPageProps> = ({ onRequestQuote
     return (
       <main className="min-h-[70vh] flex items-center justify-center py-20 px-4 bg-surface-light text-center">
         <div className="max-w-md mx-auto space-y-4">
-          <div className="w-16 h-16 rounded-full bg-burgundy-50 border border-burgundy-200 text-burgundy flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-full bg-burgundy/10 border border-burgundy/25 text-burgundy flex items-center justify-center mx-auto">
             <HelpCircle className="w-8 h-8" />
           </div>
           <h1 className="text-2xl font-black text-navy">Product Not Found</h1>
@@ -52,7 +53,7 @@ export const ProductDetail: React.FC<ProductDetailPageProps> = ({ onRequestQuote
           <div className="pt-2">
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-burgundy hover:bg-burgundy-dark text-white font-bold text-sm rounded-lg shadow-sm transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-burgundy hover:bg-burgundy/90 text-white font-bold text-sm rounded-lg shadow-sm transition-all"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to All Products</span>
@@ -76,13 +77,13 @@ export const ProductDetail: React.FC<ProductDetailPageProps> = ({ onRequestQuote
 
   const handleDownloadTDS = () => {
     const tdsText = `=====================================================
-SHANMUGAM INDUSTRIES - TECHNICAL DATA SHEET (TDS)
+SHANMUGAM INDUSTRIES™ - TECHNICAL DATA SHEET (TDS)
 =====================================================
 Product: ${product.name}
 Category: ${product.category}
 Tagline: ${product.tag}
 Date of Issue: October 2026
-Manufacturer: Shanmugam Industries, Tamil Nadu, India
+Manufacturer: ${CONTACT_INFO.companyName}, ${CONTACT_INFO.address}
 
 1. PRODUCT DESCRIPTION
 -----------------------------------------------------
@@ -106,15 +107,21 @@ Available in: ${product.packSizes.join(', ')}
 
 6. APPLICATION PROCEDURE
 -----------------------------------------------------
-Step 1 - Surface Prep: Sand substrate with P80-P180 grit, degrease thoroughly.
+${product.applicationProcedure
+  ? product.applicationProcedure.steps
+      .map((s, idx) => `Step ${idx + 1} - ${s.title}: ${s.desc}`)
+      .join('\n')
+  : `Step 1 - Surface Prep: Sand substrate with P80-P180 grit, degrease thoroughly.
 Step 2 - Mixing: Blend 100 parts product with 2 parts BPO paste hardener.
 Step 3 - Application: Apply with clean flexible steel putty blade.
-Step 4 - Curing: Sandable within 15-30 mins at 25°C.
+Step 4 - Curing: Sandable within 15-30 mins at 25°C.`}
 
 -----------------------------------------------------
 TECHNICAL SUPPORT & INQUIRIES:
-Email: sales@shanmugamindustries.com
-Website: www.shanmugamindustries.com
+Phone: ${CONTACT_INFO.phone}
+Email: ${CONTACT_INFO.email}
+Address: ${CONTACT_INFO.address}
+Website: ${CONTACT_INFO.website}
 =====================================================`;
 
     const blob = new Blob([tdsText], { type: 'text/plain;charset=utf-8' });
@@ -151,7 +158,7 @@ Website: www.shanmugamindustries.com
 
           <Link
             to="/products"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-burgundy hover:text-burgundy-dark transition-colors flex-shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-burgundy hover:text-burgundy/80 transition-colors flex-shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Back to All Products</span>
@@ -200,9 +207,9 @@ Website: www.shanmugamindustries.com
                 <div className="p-3 rounded-xl bg-surface-light border border-surface-border">
                   <ShieldCheck className="w-5 h-5 text-burgundy mx-auto mb-1" />
                   <span className="text-2xs sm:text-xs font-bold text-navy block">
-                    ISO 9001:2015
+                    Batch Tested
                   </span>
-                  <span className="text-2xs text-body block">QMS Certified</span>
+                  <span className="text-2xs text-body block">Consistent Quality</span>
                 </div>
                 <div className="p-3 rounded-xl bg-surface-light border border-surface-border">
                   <Package className="w-5 h-5 text-burgundy mx-auto mb-1" />
@@ -230,7 +237,7 @@ Website: www.shanmugamindustries.com
             >
               {/* Category & Tag */}
               <div>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-burgundy-50 border border-burgundy-200 text-burgundy text-xs font-bold uppercase tracking-wider mb-3">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-burgundy/10 border border-burgundy/25 text-burgundy text-xs font-bold uppercase tracking-wider mb-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-burgundy" />
                   {product.category} &bull; Pro Formulation
                 </span>
@@ -298,7 +305,7 @@ Website: www.shanmugamindustries.com
                         `${product.name}${selectedPack ? ` (${selectedPack})` : ''}`
                       )
                     }
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-burgundy hover:bg-burgundy-dark text-white font-bold text-sm sm:text-base shadow-lg hover:shadow-xl active:scale-[0.98] transition-all"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-burgundy hover:bg-burgundy/90 text-white font-bold text-sm sm:text-base shadow-lg hover:shadow-xl active:scale-[0.98] transition-all"
                   >
                     <span>Request Quotation {selectedPack ? `(${selectedPack})` : ''}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -315,9 +322,9 @@ Website: www.shanmugamindustries.com
                 </div>
 
                 <a
-                  href={`https://wa.me/?text=${encodeURIComponent(
-                    `Hello Shanmugam Industries, I am interested in inquiring about ${product.name} (${selectedPack}). Please share pricing and bulk availability.`
-                  )}`}
+                  href={getWhatsAppUrl(
+                    `Hello Shanmugam Industries™, I am interested in inquiring about ${product.name} (${selectedPack}). Please share pricing and bulk availability.`
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#128C7E] font-semibold text-xs border border-[#25D366]/30 transition-all"
@@ -332,7 +339,7 @@ Website: www.shanmugamindustries.com
       </section>
 
       {/* Interactive & Animated Step-By-Step: How To Use Section */}
-      <HowToUseSection />
+      <HowToUseSection key={product.id} customSteps={product.howToUseSteps} />
 
       {/* 3. Deep-Dive Information Tabs (Benefits, Application, Storage) */}
       <section className="py-12 sm:py-16 bg-[#FAFAFA] border-b border-surface-border">
@@ -400,50 +407,52 @@ Website: www.shanmugamindustries.com
               <div className="space-y-6">
                 <h3 className="text-lg sm:text-xl font-bold text-navy flex items-center gap-2">
                   <Clock className="w-5 h-5 text-burgundy" />
-                  <span>Standard Bodyshop Application Procedure</span>
+                  <span>
+                    {product.applicationProcedure?.heading || 'Standard Bodyshop Application Procedure'}
+                  </span>
                 </h3>
 
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs sm:text-sm">
-                  <div className="p-4 rounded-xl bg-surface-light border border-surface-border space-y-2">
-                    <span className="w-6 h-6 rounded-full bg-burgundy text-white font-bold text-xs flex items-center justify-center">
-                      1
-                    </span>
-                    <h5 className="font-bold text-navy">Surface Prep</h5>
-                    <p className="text-body text-xs">
-                      Dry sand substrate with P80-P180 grit. Degrease bare metal with approved solvent.
-                    </p>
-                  </div>
+                {(() => {
+                  const appSteps = product.applicationProcedure?.steps || [
+                    {
+                      title: 'Surface Prep',
+                      desc: 'Dry sand substrate with P80-P180 grit. Degrease bare metal with approved solvent.',
+                    },
+                    {
+                      title: 'Hardener Ratio',
+                      desc: 'Thoroughly mix 100 parts product with 2 parts BPO red paste hardener on mixing board.',
+                    },
+                    {
+                      title: 'Application',
+                      desc: 'Apply with flexible stainless steel spatula. Avoid excessive thickness in single pass.',
+                    },
+                    {
+                      title: 'Dry Sanding',
+                      desc: 'Sandable within 20-30 mins at 25°C. Start with P120 and finish with P240-P320.',
+                    },
+                  ];
+                  const gridColsClass =
+                    appSteps.length >= 5
+                      ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5'
+                      : 'grid-cols-1 md:grid-cols-4';
 
-                  <div className="p-4 rounded-xl bg-surface-light border border-surface-border space-y-2">
-                    <span className="w-6 h-6 rounded-full bg-burgundy text-white font-bold text-xs flex items-center justify-center">
-                      2
-                    </span>
-                    <h5 className="font-bold text-navy">Hardener Ratio</h5>
-                    <p className="text-body text-xs">
-                      Thoroughly mix 100 parts product with 2 parts BPO red paste hardener on mixing board.
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-surface-light border border-surface-border space-y-2">
-                    <span className="w-6 h-6 rounded-full bg-burgundy text-white font-bold text-xs flex items-center justify-center">
-                      3
-                    </span>
-                    <h5 className="font-bold text-navy">Application</h5>
-                    <p className="text-body text-xs">
-                      Apply with flexible stainless steel spatula. Avoid excessive thickness in single pass.
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-surface-light border border-surface-border space-y-2">
-                    <span className="w-6 h-6 rounded-full bg-burgundy text-white font-bold text-xs flex items-center justify-center">
-                      4
-                    </span>
-                    <h5 className="font-bold text-navy">Dry Sanding</h5>
-                    <p className="text-body text-xs">
-                      Sandable within 20-30 mins at 25°C. Start with P120 and finish with P240-P320.
-                    </p>
-                  </div>
-                </div>
+                  return (
+                    <div className={`grid ${gridColsClass} gap-4 text-xs sm:text-sm`}>
+                      {appSteps.map((step, idx) => (
+                        <div
+                          key={idx}
+                          className="p-4 rounded-xl bg-surface-light border border-surface-border space-y-2"
+                        >
+                          <span className="w-6 h-6 rounded-full bg-burgundy text-white font-bold text-xs flex items-center justify-center">
+                            {idx + 1}
+                          </span>
+                          <h5 className="font-bold text-navy">{step.title}</h5>
+                          <p className="text-body text-xs">{step.desc}</p>
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })()}
               </div>
             )}
 
@@ -458,23 +467,24 @@ Website: www.shanmugamindustries.com
                   <div className="p-4 rounded-xl bg-surface-light border border-surface-border">
                     <h5 className="font-bold text-navy mb-1">Recommended Substrates:</h5>
                     <p className="leading-relaxed">
-                      Bare steel, galvanized sheet metal, zinc-coated body panels, automotive aluminum alloys,
-                      fiberglass reinforced plastic (FRP), and properly cured OEM primer coats.
+                      {product.storageInfo?.substrates ||
+                        'Bare steel, galvanized sheet metal, zinc-coated body panels, automotive aluminum alloys, fiberglass reinforced plastic (FRP), and properly cured OEM primer coats.'}
                     </p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-surface-light border border-surface-border">
                     <h5 className="font-bold text-navy mb-1">Storage Conditions:</h5>
                     <p className="leading-relaxed">
-                      Store in original sealed containers in a cool, well-ventilated location at 15°C to 25°C.
-                      Keep away from direct sunlight, open flames, and heat sources.
+                      {product.storageInfo?.storage ||
+                        'Store in original sealed containers in a cool, well-ventilated location at 15°C to 25°C. Keep away from direct sunlight, open flames, and heat sources.'}
                     </p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-surface-light border border-surface-border">
                     <h5 className="font-bold text-navy mb-1">Shelf Life:</h5>
                     <p className="leading-relaxed">
-                      12 months from manufacturing date when stored unopened in original factory containers.
+                      {product.storageInfo?.shelfLife ||
+                        '12 months from manufacturing date when stored unopened in original factory containers.'}
                     </p>
                   </div>
                 </div>
@@ -499,7 +509,7 @@ Website: www.shanmugamindustries.com
 
             <Link
               to="/products"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-burgundy hover:text-burgundy-dark transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-burgundy hover:text-burgundy/80 transition-colors"
             >
               <span>View Complete Catalog</span>
               <ArrowRight className="w-4 h-4" />
@@ -560,7 +570,7 @@ Website: www.shanmugamindustries.com
           <div className="pt-2">
             <button
               onClick={() => onRequestQuote(`Wholesale Dealership: ${product.name}`)}
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-burgundy hover:bg-burgundy-dark text-white font-bold text-sm shadow-md transition-all active:scale-95"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-burgundy hover:bg-burgundy/90 text-white font-bold text-sm shadow-md transition-all active:scale-95"
             >
               <span>Inquire for Dealership / Bulk Wholesale</span>
               <ArrowRight className="w-4 h-4" />

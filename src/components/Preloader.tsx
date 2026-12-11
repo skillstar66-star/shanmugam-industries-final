@@ -82,8 +82,8 @@ export const Preloader: React.FC<PreloaderProps> = ({
             className="absolute inset-0 pointer-events-none opacity-40"
             style={{
               backgroundImage: `
-                linear-gradient(to right, rgba(133, 0, 63, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(133, 0, 63, 0.04) 1px, transparent 1px)
+                linear-gradient(to right, rgba(74, 0, 31, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(74, 0, 31, 0.04) 1px, transparent 1px)
               `,
               backgroundSize: '40px 40px',
             }}
@@ -97,7 +97,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-burgundy-50 border border-burgundy-100 text-burgundy text-[11px] sm:text-xs font-bold uppercase tracking-widest mb-6 sm:mb-8 shadow-2xs"
+              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-burgundy/10 border border-burgundy/20 text-burgundy text-[11px] sm:text-xs font-bold uppercase tracking-widest mb-6 sm:mb-8 shadow-2xs"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-burgundy animate-pulse" />
               <span>PRECISION SURFACE TECHNOLOGIES</span>
@@ -111,7 +111,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
                 initial={{ scaleY: 0, opacity: 0 }}
                 animate={{ scaleY: [0, 1.2, 0], opacity: [0, 1, 0] }}
                 transition={{ duration: 0.75, delay: 0.12, ease: 'easeOut' }}
-                className="absolute left-1/2 -translate-x-1/2 w-[2px] h-8 sm:h-12 md:h-14 bg-gradient-to-b from-transparent via-burgundy-500 to-transparent pointer-events-none z-30"
+                className="absolute left-1/2 -translate-x-1/2 w-[2px] h-8 sm:h-12 md:h-14 bg-gradient-to-b from-transparent via-burgundy to-transparent pointer-events-none z-30"
               />
 
               {/* Shimmer Light Sweep Effect Over Letters */}
@@ -171,7 +171,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
                         alt={letter.char}
                         className={`h-6 sm:h-9 md:h-12 lg:h-14 w-auto object-contain transition-all ${
                           letter.isBurgundy
-                            ? 'drop-shadow-[0_0_12px_rgba(133,0,63,0.45)]'
+                            ? 'drop-shadow-[0_0_12px_rgba(74,0,31,0.45)]'
                             : 'drop-shadow-xs'
                         }`}
                       />
@@ -243,6 +243,14 @@ export const Preloader: React.FC<PreloaderProps> = ({
                     </motion.div>
                   );
                 })}
+                <motion.span
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                  className="self-start text-xs sm:text-base md:text-lg lg:text-xl font-extrabold text-navy leading-none -mt-0.5 sm:mt-0 ml-0.5 select-none"
+                >
+                  &trade;
+                </motion.span>
               </motion.div>
             </div>
 

@@ -37,7 +37,7 @@ export const TrustHighlights: React.FC = () => {
                     : 'md:pl-8'
                 }`}
               >
-                <div className="flex-shrink-0 p-2.5 rounded-lg bg-burgundy-50 border border-burgundy-100 text-burgundy">
+                <div className="flex-shrink-0 p-2.5 rounded-lg bg-burgundy/10 border border-burgundy/20 text-burgundy">
                   <Icon className="w-6 h-6 text-burgundy" />
                 </div>
                 <div>

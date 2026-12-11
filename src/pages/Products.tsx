@@ -17,7 +17,7 @@ export const Products: React.FC<ProductsPageProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const categories = ['All', 'Auto Refinish', 'Structural Bonding', 'Surface Preparation', 'Marine Solutions', 'High-Performance'];
+  const categories = ['All', ...Array.from(new Set(ALL_PRODUCTS.map((p) => p.category)))];
 
   const filteredProducts = ALL_PRODUCTS.filter((prod) => {
     const matchesCategory = selectedCategory === 'All' || prod.category === selectedCategory;
@@ -33,7 +33,7 @@ export const Products: React.FC<ProductsPageProps> = ({
       {/* Header */}
       <section className="bg-surface py-12 border-b border-surface-border text-center">
         <div className="max-w-4xl mx-auto px-4">
-          <div className="inline-block px-3 py-1 rounded bg-burgundy-50 border border-burgundy-100 text-burgundy text-xs font-semibold tracking-wider uppercase mb-3">
+          <div className="inline-block px-3 py-1 rounded bg-burgundy/10 border border-burgundy/20 text-burgundy text-xs font-semibold tracking-wider uppercase mb-3">
             COMPLETE CATALOG
           </div>
           <h1 className="text-4xl font-extrabold text-navy tracking-tight mb-4">

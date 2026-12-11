@@ -14,11 +14,11 @@ export const About: React.FC<AboutProps> = ({ onRequestQuote }) => {
       {/* Page Title Header */}
       <section className="bg-surface py-12 border-b border-surface-border text-center">
         <div className="max-w-4xl mx-auto px-4">
-          <div className="inline-block px-3 py-1 rounded bg-burgundy-50 border border-burgundy-100 text-burgundy text-xs font-semibold tracking-wider uppercase mb-3">
+          <div className="inline-block px-3 py-1 rounded bg-burgundy/10 border border-burgundy/20 text-burgundy text-xs font-semibold tracking-wider uppercase mb-3">
             WHO WE ARE
           </div>
           <h1 className="text-4xl font-extrabold text-navy tracking-tight mb-4">
-            About Shanmugam Industries
+            About Shanmugam Industries&trade;
           </h1>
           <p className="text-base text-body max-w-2xl mx-auto">
             A dedicated manufacturer delivering professional automotive body fillers, high-strength metal paste, and premium surface finishing compounds.
@@ -46,7 +46,7 @@ export const About: React.FC<AboutProps> = ({ onRequestQuote }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-6 rounded-xl bg-surface border border-surface-border text-left">
-              <div className="w-10 h-10 rounded-lg bg-burgundy-50 text-burgundy flex items-center justify-center mb-4">
+              <div className="w-10 h-10 rounded-lg bg-burgundy/10 text-burgundy flex items-center justify-center mb-4">
                 <Target className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-bold text-navy mb-2">Substrate Versatility</h3>
@@ -56,7 +56,7 @@ export const About: React.FC<AboutProps> = ({ onRequestQuote }) => {
             </div>
 
             <div className="p-6 rounded-xl bg-surface border border-surface-border text-left">
-              <div className="w-10 h-10 rounded-lg bg-burgundy-50 text-burgundy flex items-center justify-center mb-4">
+              <div className="w-10 h-10 rounded-lg bg-burgundy/10 text-burgundy flex items-center justify-center mb-4">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-bold text-navy mb-2">Zero-Pinholing Chemistry</h3>
@@ -66,7 +66,7 @@ export const About: React.FC<AboutProps> = ({ onRequestQuote }) => {
             </div>
 
             <div className="p-6 rounded-xl bg-surface border border-surface-border text-left">
-              <div className="w-10 h-10 rounded-lg bg-burgundy-50 text-burgundy flex items-center justify-center mb-4">
+              <div className="w-10 h-10 rounded-lg bg-burgundy/10 text-burgundy flex items-center justify-center mb-4">
                 <Award className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-bold text-navy mb-2">Painter-First Ergonomics</h3>

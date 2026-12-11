@@ -29,11 +29,10 @@ export const Hero: React.FC<HeroProps> = ({
         className="absolute inset-0 z-0"
       >
         <picture>
-          <source srcSet="/images/hero-bg.webp" type="image/webp" />
           <img
-            src="/images/image.png"
-            alt="Shanmugam Industries Metal Paste, Body Filler 2K, and Hardener product range"
-            className="w-full h-full object-cover object-[78%_center] md:object-[72%_center] lg:object-right"
+            src="/images/hero-smg-products.jpg"
+            alt="Shanmugam Industries™ SMG Product Range - White Metal Paste, Maxfill Paste, Dent Max Filler, Auto Smooth Body Filler, Lightweight Body Filler, Polyester Putty, and Car Patch"
+            className="w-full h-full object-cover object-[76%_68%] md:object-[72%_66%] lg:object-[right_68%]"
             loading="eager"
           />
         </picture>
@@ -90,7 +89,7 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Primary Burgundy Button */}
             <button
               onClick={onExploreProducts}
-              className="group inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-2.5 sm:py-3 bg-burgundy hover:bg-burgundy-800 text-white font-semibold text-xs sm:text-sm rounded-full shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy focus-visible:ring-offset-2"
+              className="group inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-2.5 sm:py-3 bg-burgundy hover:bg-burgundy/90 text-white font-semibold text-xs sm:text-sm rounded-full shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy focus-visible:ring-offset-2"
             >
               <span>Explore Products</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -99,7 +98,7 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Secondary White/Burgundy Outlined Button */}
             <button
               onClick={onTalkToTeam}
-              className="inline-flex items-center justify-center px-6 sm:px-7 py-2.5 sm:py-3 bg-white hover:bg-burgundy-50 text-burgundy font-semibold text-xs sm:text-sm rounded-full border border-burgundy transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy focus-visible:ring-offset-2 shadow-xs"
+              className="inline-flex items-center justify-center px-6 sm:px-7 py-2.5 sm:py-3 bg-white hover:bg-burgundy/10 text-burgundy font-semibold text-xs sm:text-sm rounded-full border border-burgundy transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy focus-visible:ring-offset-2 shadow-xs"
             >
               <span>Talk to Our Team</span>
             </button>
@@ -119,7 +118,7 @@ export const Hero: React.FC<HeroProps> = ({
               transition={{ duration: 0.5, delay: 1.1, ease: smoothEase }}
               className="flex items-center gap-2.5"
             >
-              <div className="w-8 h-8 rounded-full border border-burgundy/30 bg-burgundy-50/50 flex items-center justify-center text-burgundy flex-shrink-0">
+              <div className="w-8 h-8 rounded-full border border-burgundy/30 bg-burgundy/10 flex items-center justify-center text-burgundy flex-shrink-0">
                 <ShieldCheck className="w-4 h-4 text-burgundy" />
               </div>
               <div className="text-left">
@@ -138,7 +137,7 @@ export const Hero: React.FC<HeroProps> = ({
               transition={{ duration: 0.5, delay: 1.25, ease: smoothEase }}
               className="flex items-center gap-2.5"
             >
-              <div className="w-8 h-8 rounded-full border border-burgundy/30 bg-burgundy-50/50 flex items-center justify-center text-burgundy flex-shrink-0">
+              <div className="w-8 h-8 rounded-full border border-burgundy/30 bg-burgundy/10 flex items-center justify-center text-burgundy flex-shrink-0">
                 <Cog className="w-4 h-4 text-burgundy" />
               </div>
               <div className="text-left">
@@ -157,7 +156,7 @@ export const Hero: React.FC<HeroProps> = ({
               transition={{ duration: 0.5, delay: 1.4, ease: smoothEase }}
               className="flex items-center gap-2.5"
             >
-              <div className="w-8 h-8 rounded-full border border-burgundy/30 bg-burgundy-50/50 flex items-center justify-center text-burgundy flex-shrink-0">
+              <div className="w-8 h-8 rounded-full border border-burgundy/30 bg-burgundy/10 flex items-center justify-center text-burgundy flex-shrink-0">
                 <Users className="w-4 h-4 text-burgundy" />
               </div>
               <div className="text-left">

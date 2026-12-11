@@ -84,7 +84,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-navy selection:bg-burgundy-50 selection:text-burgundy pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-white text-navy selection:bg-burgundy/15 selection:text-burgundy pb-16 md:pb-0">
       {/* 0. Letter-by-Letter Brand Wordmark Preloader */}
         {showPreloader && (
           <Preloader

@@ -137,7 +137,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   onClose();
                   onRequestQuote(product.name);
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-burgundy hover:bg-burgundy-800 text-white text-sm font-semibold rounded-md shadow-sm transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-burgundy hover:bg-burgundy/90 text-white text-sm font-semibold rounded-md shadow-sm transition-all"
               >
                 <span>Request Quote for {product.name}</span>
                 <ArrowRight className="w-4 h-4" />

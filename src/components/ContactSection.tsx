@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Send, Check, Copy, AlertCircle, Clock, Mail } from 'lucide-react';
+import { Send, Check, Copy, AlertCircle, Clock, Mail, Phone, MapPin } from 'lucide-react';
 import { ALL_PRODUCTS } from '../data/productsData';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 interface ContactSectionProps {
   initialProduct?: string;
@@ -11,7 +12,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialProduct =
   const [companyName, setCompanyName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [productInterest, setProductInterest] = useState(initialProduct || 'Automotive Body Filler');
+  const [productInterest, setProductInterest] = useState(initialProduct || 'SMG White Metal Paste');
   const [message, setMessage] = useState('');
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -43,7 +44,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialProduct =
     }
   };
 
-  const inquirySummary = `--- SHANMUGAM INDUSTRIES INQUIRY ---
+  const inquirySummary = `--- SHANMUGAM INDUSTRIES™ INQUIRY ---
 From: ${fullName} (${companyName || 'Independent'})
 Email: ${email}
 Phone: ${phone}
@@ -58,7 +59,7 @@ ${message}
     setTimeout(() => setCopied(false), 3000);
   };
 
-  const mailtoUrl = `mailto:sales@shanmugamindustries.com?subject=${encodeURIComponent(
+  const mailtoUrl = `${CONTACT_INFO.emailHref}?subject=${encodeURIComponent(
     `Product Inquiry: ${productInterest} - ${companyName || fullName}`
   )}&body=${encodeURIComponent(inquirySummary)}`;
 
@@ -69,7 +70,7 @@ ${message}
           
           {/* Contact Details Column */}
           <div className="lg:col-span-5 text-left space-y-6">
-            <div className="inline-block px-3 py-1 rounded bg-burgundy-50 border border-burgundy-100 text-burgundy text-xs font-semibold tracking-wider uppercase">
+            <div className="inline-block px-3 py-1 rounded bg-burgundy/10 border border-burgundy/20 text-burgundy text-xs font-semibold tracking-wider uppercase">
               GET IN TOUCH
             </div>
 
@@ -84,22 +85,58 @@ ${message}
               Whether you are an automotive bodyshop owner, a regional paint distributor, or an OEM manufacturer seeking custom chemical compound fills, our specialists are ready to assist with samples, technical data sheets (TDS), and bulk trade pricing.
             </p>
 
-            {/* Verified Information Notice */}
-            <div className="p-4 rounded-xl bg-white border border-surface-border space-y-3">
+            {/* Official Contact Details */}
+            <div className="p-5 rounded-xl bg-white border border-surface-border space-y-4">
               <h3 className="text-xs font-bold uppercase tracking-wider text-navy">
-                Factory & Business Hours
+                Direct Contact &amp; Plant Address
               </h3>
-              <div className="flex items-start gap-3 text-sm text-body">
-                <Clock className="w-4 h-4 text-burgundy flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-navy">Monday – Saturday</p>
-                  <p className="text-xs">9:00 AM – 6:30 PM IST</p>
+
+              <div className="space-y-3">
+                <a
+                  href={CONTACT_INFO.phoneHref}
+                  className="flex items-start gap-3 text-sm text-body hover:text-burgundy transition-colors group"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-burgundy/10 border border-burgundy/20 text-burgundy flex items-center justify-center flex-shrink-0 group-hover:bg-burgundy group-hover:text-white transition-colors">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-navy">Phone</p>
+                    <p className="font-semibold text-navy group-hover:text-burgundy">{CONTACT_INFO.phone}</p>
+                  </div>
+                </a>
+
+                <a
+                  href={CONTACT_INFO.emailHref}
+                  className="flex items-start gap-3 text-sm text-body hover:text-burgundy transition-colors group"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-burgundy/10 border border-burgundy/20 text-burgundy flex items-center justify-center flex-shrink-0 group-hover:bg-burgundy group-hover:text-white transition-colors">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold uppercase tracking-wider text-navy">Email</p>
+                    <p className="font-semibold text-navy group-hover:text-burgundy break-all">{CONTACT_INFO.email}</p>
+                  </div>
+                </a>
+
+                <div className="flex items-start gap-3 text-sm text-body">
+                  <div className="w-8 h-8 rounded-lg bg-burgundy/10 border border-burgundy/20 text-burgundy flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-navy">Address</p>
+                    <p className="text-sm text-body leading-relaxed">{CONTACT_INFO.address}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="pt-2 border-t border-surface-border text-xs text-body">
-                <p className="italic">
-                  Direct official contact phone, plant address, and distributor lines are coordinated via verified sales inquiry dispatch.
-                </p>
+
+                <div className="flex items-start gap-3 text-sm text-body pt-3 border-t border-surface-border">
+                  <div className="w-8 h-8 rounded-lg bg-surface border border-surface-border text-burgundy flex items-center justify-center flex-shrink-0">
+                    <Clock className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-navy">Factory &amp; Business Hours</p>
+                    <p className="text-xs text-body">Monday – Saturday &bull; {CONTACT_INFO.businessHours} IST</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -241,7 +278,7 @@ ${message}
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 bg-burgundy hover:bg-burgundy-800 text-white font-semibold text-sm rounded-full shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 bg-burgundy hover:bg-burgundy/90 text-white font-semibold text-sm rounded-full shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
                     >
                       <span>Prepare & Send Inquiry</span>
                       <Send className="w-4 h-4" />
@@ -250,7 +287,7 @@ ${message}
                 </form>
               ) : (
                 <div className="space-y-4">
-                  <div className="p-4 rounded-xl bg-burgundy-50 border border-burgundy-200">
+                  <div className="p-4 rounded-xl bg-burgundy/10 border border-burgundy/25">
                     <div className="flex items-start gap-3">
                       <div className="p-2 bg-burgundy text-white rounded-lg flex-shrink-0 mt-0.5">
                         <Check className="w-5 h-5" />
@@ -271,7 +308,7 @@ ${message}
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <a
                       href={mailtoUrl}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 bg-burgundy hover:bg-burgundy-800 text-white font-semibold text-xs rounded-full shadow-sm"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 bg-burgundy hover:bg-burgundy/90 text-white font-semibold text-xs rounded-full shadow-sm"
                     >
                       <Mail className="w-4 h-4" />
                       <span>Open in Email Client</span>

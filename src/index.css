@@ -17,7 +17,7 @@
 
   /* Accessible focus indicators */
   :focus-visible {
-    outline: 2px solid #85003F;
+    outline: 2px solid #4A001F;
     outline-offset: 2px;
   }
 
@@ -38,13 +38,13 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #D12865;
+    background: #4A001F;
     border-radius: 5px;
     border: 2px solid #F5F6F7;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #85003F;
+    background: #4A001F;
   }
 }
 

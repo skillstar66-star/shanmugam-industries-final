@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Send, Copy, Check, Mail, Phone, Building, User, AlertCircle, Sparkles } from 'lucide-react';
 import { ALL_PRODUCTS } from '../data/productsData';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -36,7 +37,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
     companyName: '',
     email: '',
     phone: '',
-    productInterest: preselectedProduct || 'Automotive Body Filler',
+    productInterest: preselectedProduct || 'SMG White Metal Paste',
     quantityOrPack: 'Standard Pack (1kg - 2kg)',
     message: ''
   });
@@ -91,7 +92,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
     }
   };
 
-  const inquirySummary = `--- SHANMUGAM INDUSTRIES QUOTE REQUEST ---
+  const inquirySummary = `--- SHANMUGAM INDUSTRIES™ QUOTE REQUEST ---
 Date: ${new Date().toLocaleDateString()}
 Contact Name: ${formData.fullName}
 Company: ${formData.companyName || 'Not specified'}
@@ -111,7 +112,7 @@ ${formData.message}
 
   const mailtoSubject = encodeURIComponent(`Quotation Request: ${formData.productInterest} - ${formData.companyName || formData.fullName}`);
   const mailtoBody = encodeURIComponent(inquirySummary);
-  const mailtoUrl = `mailto:sales@shanmugamindustries.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+  const mailtoUrl = `${CONTACT_INFO.emailHref}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
   return (
     <div
@@ -122,16 +123,16 @@ ${formData.message}
     >
       <div className="relative bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-surface-border overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="px-6 py-5 bg-gradient-to-r from-burgundy-900 to-burgundy text-white flex items-center justify-between">
+        <div className="px-6 py-5 bg-burgundy text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-white/10 rounded-lg">
-              <Sparkles className="w-5 h-5 text-burgundy-100" />
+              <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div>
               <h2 id="quote-modal-title" className="text-xl font-bold">
                 Request an Industrial Quotation
               </h2>
-              <p className="text-xs text-burgundy-100">
+              <p className="text-xs text-white/90">
                 Direct factory pricing & technical specification support
               </p>
             </div>
@@ -325,7 +326,7 @@ ${formData.message}
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-7 py-2.5 bg-burgundy hover:bg-burgundy-800 text-white font-semibold text-sm rounded-full shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
+                  className="inline-flex items-center gap-2 px-7 py-2.5 bg-burgundy hover:bg-burgundy/90 text-white font-semibold text-sm rounded-full shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
                 >
                   <span>Review & Prepare Quotation</span>
                   <Send className="w-4 h-4" />
@@ -335,7 +336,7 @@ ${formData.message}
           ) : (
             /* Transparent Prepared State (No fake server success) */
             <div className="space-y-6">
-              <div className="p-4 rounded-xl bg-burgundy-50 border border-burgundy-200">
+              <div className="p-4 rounded-xl bg-burgundy/10 border border-burgundy/25">
                 <div className="flex items-start gap-3">
                   <div className="p-2 bg-burgundy text-white rounded-lg flex-shrink-0 mt-0.5">
                     <Check className="w-5 h-5" />
@@ -359,7 +360,7 @@ ${formData.message}
                   </span>
                   <button
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy hover:text-burgundy-800"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy hover:text-burgundy/80"
                   >
                     {copied ? (
                       <>
@@ -389,7 +390,7 @@ ${formData.message}
                 </button>
                 <a
                   href={mailtoUrl}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-2.5 bg-burgundy hover:bg-burgundy-800 text-white font-semibold text-sm rounded-full shadow-sm transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-2.5 bg-burgundy hover:bg-burgundy/90 text-white font-semibold text-sm rounded-full shadow-sm transition-all"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Send via Email Client</span>

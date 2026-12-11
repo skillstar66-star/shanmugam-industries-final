@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, CheckCheck, Clock } from 'lucide-react';
+import { getWhatsAppUrl } from '../data/contactInfo';
 
 const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
   <svg
@@ -31,9 +32,8 @@ export const WhatsAppToggle: React.FC = () => {
     const text =
       messageToSend ||
       customMsg.trim() ||
-      'Hello Shanmugam Industries, I am inquiring from your website about your automotive body fillers and metal paste solutions.';
-    const encoded = encodeURIComponent(text);
-    window.open(`https://wa.me/919876543210?text=${encoded}`, '_blank');
+      'Hello Shanmugam Industries™, I am inquiring from your website about your automotive body fillers and metal paste solutions.';
+    window.open(getWhatsAppUrl(text), '_blank');
     setIsOpen(false);
   };
 
@@ -71,7 +71,7 @@ export const WhatsAppToggle: React.FC = () => {
                   <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white p-1.5 flex items-center justify-center flex-shrink-0 shadow-xs border border-white/20">
                     <img
                       src="/images/shanmugam-logo.png"
-                      alt="Shanmugam Industries"
+                      alt="Shanmugam Industries™"
                       className="w-full h-auto object-contain"
                     />
                   </div>
@@ -79,7 +79,7 @@ export const WhatsAppToggle: React.FC = () => {
                   {/* Agent Details */}
                   <div className="flex-1 min-w-0 text-left">
                     <h4 className="text-sm font-bold truncate tracking-tight text-white">
-                      Shanmugam Industries
+                      Shanmugam Industries&trade;
                     </h4>
                     <div className="flex items-center gap-1.5 text-3xs text-emerald-100 mt-0.5">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -108,7 +108,7 @@ export const WhatsAppToggle: React.FC = () => {
                       Customer Technical Support
                     </span>
                     <p className="leading-relaxed text-xs">
-                      Hello! 👋 Welcome to <strong className="text-navy">Shanmugam Industries</strong>.
+                      Hello! 👋 Welcome to <strong className="text-navy">Shanmugam Industries&trade;</strong>.
                       How can our technical team assist you with body fillers, metal pastes, or dealer pricing today?
                     </p>
                     <div className="flex items-center justify-end gap-1 text-3xs text-slate-400 pt-0.5">

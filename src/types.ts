@@ -3,6 +3,28 @@ export interface ProductSpec {
   val: string;
 }
 
+export interface ProductHowToStep {
+  title: string;
+  desc: string;
+  badge?: string;
+  spec?: string;
+  proTip?: string;
+}
+
+export interface ProductApplicationProcedure {
+  heading: string;
+  steps: {
+    title: string;
+    desc: string;
+  }[];
+}
+
+export interface ProductStorageInfo {
+  substrates: string;
+  storage: string;
+  shelfLife: string;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -17,6 +39,9 @@ export interface Product {
   packSizes: string[];
   badge?: string;
   featured?: boolean;
+  howToUseSteps?: ProductHowToStep[];
+  applicationProcedure?: ProductApplicationProcedure;
+  storageInfo?: ProductStorageInfo;
 }
 
 export interface QuoteFormData {

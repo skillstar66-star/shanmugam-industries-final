@@ -13,10 +13,16 @@ import {
   ShieldCheck
 } from 'lucide-react';
 
-export const HowToUseSection: React.FC = () => {
+import { ProductHowToStep } from '../types';
+
+interface HowToUseSectionProps {
+  customSteps?: ProductHowToStep[];
+}
+
+export const HowToUseSection: React.FC<HowToUseSectionProps> = ({ customSteps }) => {
   const [activeStep, setActiveStep] = useState<number>(1);
 
-  const steps = [
+  const defaultSteps = [
     {
       num: 1,
       title: 'SURFACE PREP',
@@ -74,6 +80,21 @@ export const HowToUseSection: React.FC = () => {
     }
   ];
 
+  const steps = customSteps && customSteps.length === defaultSteps.length
+    ? defaultSteps.map((base, idx) => {
+        const custom = customSteps[idx];
+        return {
+          ...base,
+          title: custom.title,
+          badge: custom.badge ?? `Step ${idx + 1} of ${defaultSteps.length} • ${custom.title}`,
+          shortDesc: custom.desc,
+          fullDesc: custom.desc,
+          spec: custom.spec ?? '',
+          proTip: custom.proTip ?? '',
+        };
+      })
+    : defaultSteps;
+
   const current = steps[activeStep - 1];
 
   const nextStep = () => {
@@ -85,36 +106,36 @@ export const HowToUseSection: React.FC = () => {
   };
 
   return (
-    <section className="py-6 sm:py-8 lg:py-10 bg-gradient-to-b from-[#08111F] via-[#0B1528] to-[#060D1A] text-white relative overflow-hidden border-y border-burgundy-900/40">
+    <section className="py-6 sm:py-8 lg:py-10 bg-gradient-to-b from-[#08111F] via-[#0B1528] to-[#060D1A] text-white relative overflow-hidden border-y border-burgundy">
       {/* Brand Subtle Tech Grid Pattern */}
       <div
         className="absolute inset-0 pointer-events-none opacity-15"
         style={{
           backgroundImage: `
-            linear-gradient(to right, #85003F 1px, transparent 1px),
-            linear-gradient(to bottom, #85003F 1px, transparent 1px)
+            linear-gradient(to right, #4A001F 1px, transparent 1px),
+            linear-gradient(to bottom, #4A001F 1px, transparent 1px)
           `,
           backgroundSize: '40px 40px'
         }}
       />
 
       {/* Brand Burgundy Ambient Glows */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 bg-burgundy/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-burgundy-600/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 bg-burgundy/25 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-burgundy/20 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Compact Header */}
         <div className="text-center max-w-xl mx-auto mb-5 sm:mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-burgundy-950/80 border border-burgundy-500/40 text-burgundy-200 text-3xs sm:text-2xs font-bold uppercase tracking-widest mb-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-burgundy-400 animate-pulse" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-burgundy border border-white/20 text-white text-3xs sm:text-2xs font-bold uppercase tracking-widest mb-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
             STEP BY STEP PROTOCOL
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            How To <span className="text-transparent bg-clip-text bg-gradient-to-r from-burgundy-300 via-rose-300 to-white">Use</span>
+            How To <span className="px-2.5 py-0.5 rounded-lg bg-burgundy text-white inline-block">Use</span>
           </h2>
-          <div className="w-12 h-0.5 bg-gradient-to-r from-burgundy via-burgundy-400 to-burgundy-200 rounded-full mx-auto mt-1" />
+          <div className="w-12 h-0.5 bg-burgundy rounded-full mx-auto mt-1" />
         </div>
 
         {/* 5 Connected Step Selector Nodes (Matching User Reference) */}
@@ -136,8 +157,8 @@ export const HowToUseSection: React.FC = () => {
                     <div
                       className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-dashed transition-all duration-300 flex items-center justify-center relative bg-[#091424] shadow-md ${
                         isSelected
-                          ? 'border-burgundy-400 ring-4 ring-burgundy-500/40 scale-110 shadow-[0_0_15px_rgba(133,0,63,0.5)]'
-                          : 'border-burgundy-900/60 group-hover:border-burgundy-400 group-hover:scale-105'
+                          ? 'border-white ring-4 ring-burgundy/60 scale-110 shadow-[0_0_15px_rgba(74,0,31,0.5)]'
+                          : 'border-burgundy group-hover:border-white group-hover:scale-105'
                       }`}
                     >
                       {/* Hexagon Graphic */}
@@ -145,22 +166,9 @@ export const HowToUseSection: React.FC = () => {
                         viewBox="0 0 100 115"
                         className="w-9 h-10 sm:w-10 sm:h-11 drop-shadow-sm"
                       >
-                        <defs>
-                          <linearGradient
-                            id={`hexStepper-${step.num}`}
-                            x1="0%"
-                            y1="0%"
-                            x2="100%"
-                            y2="100%"
-                          >
-                            <stop offset="0%" stopColor="#E45686" />
-                            <stop offset="50%" stopColor="#85003F" />
-                            <stop offset="100%" stopColor="#4D0024" />
-                          </linearGradient>
-                        </defs>
                         <polygon
                           points="50 4, 96 29, 96 86, 50 111, 4 86, 4 29"
-                          fill={`url(#hexStepper-${step.num})`}
+                          fill="#4A001F"
                           stroke="rgba(255,255,255,0.45)"
                           strokeWidth="2.5"
                         />
@@ -181,8 +189,8 @@ export const HowToUseSection: React.FC = () => {
                       <div
                         className={`absolute -top-1 -right-1 w-5 h-5 rounded flex items-center justify-center transition-all ${
                           isSelected
-                            ? 'bg-burgundy text-white border border-burgundy-300'
-                            : 'bg-[#142642] text-burgundy-200 border border-burgundy-500/40 group-hover:bg-burgundy group-hover:text-white'
+                            ? 'bg-burgundy text-white border border-white/60'
+                            : 'bg-[#142642] text-white border border-burgundy group-hover:bg-burgundy group-hover:text-white'
                         }`}
                       >
                         <StepIcon className="w-2.5 h-2.5" />
@@ -192,7 +200,7 @@ export const HowToUseSection: React.FC = () => {
                     {/* Step Title */}
                     <span
                       className={`text-2xs sm:text-[11px] font-black uppercase tracking-wider mt-2 transition-colors ${
-                        isSelected ? 'text-burgundy-300' : 'text-slate-300 group-hover:text-white'
+                        isSelected ? 'text-white' : 'text-slate-300 group-hover:text-white'
                       }`}
                     >
                       {step.title}
@@ -202,13 +210,13 @@ export const HowToUseSection: React.FC = () => {
                   {/* Horizontal Connector Line Between Nodes */}
                   {index < steps.length - 1 && (
                     <div className="flex-1 px-1 flex items-center justify-center relative">
-                      <div className="w-full h-[2px] bg-burgundy-950/90 relative">
+                      <div className="w-full h-[2px] bg-burgundy/60 relative">
                         {/* Glowing Connection Light Pill */}
                         <div
                           className={`absolute -top-[3px] left-1/2 -translate-x-1/2 w-3 sm:w-4 h-2 rounded-full transition-all duration-300 ${
                             activeStep > step.num
-                              ? 'bg-burgundy-400 shadow-[0_0_10px_#E45686]'
-                              : 'bg-burgundy-900/50'
+                              ? 'bg-burgundy ring-1 ring-white/60 shadow-[0_0_10px_rgba(74,0,31,0.8)]'
+                              : 'bg-burgundy/40'
                           }`}
                         />
                       </div>
@@ -228,7 +236,7 @@ export const HowToUseSection: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
-            className="rounded-2xl bg-gradient-to-r from-[#0D1A2D] via-[#102238] to-[#0A1626] border border-burgundy-500/40 p-4 sm:p-5 lg:p-6 shadow-2xl overflow-hidden"
+            className="rounded-2xl bg-gradient-to-r from-[#0D1A2D] via-[#102238] to-[#0A1626] border border-burgundy p-4 sm:p-5 lg:p-6 shadow-2xl overflow-hidden"
           >
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6 items-center text-left">
               
@@ -252,7 +260,7 @@ export const HowToUseSection: React.FC = () => {
                 {/* Header with Step Switcher */}
                 <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                   <div>
-                    <span className="text-3xs sm:text-2xs font-bold uppercase tracking-widest text-burgundy-300 block">
+                    <span className="text-3xs sm:text-2xs font-bold uppercase tracking-widest text-slate-300 block">
                       {current.badge}
                     </span>
                     <h3 className="text-lg sm:text-xl lg:text-2xl font-black text-white tracking-tight mt-0.5">
@@ -272,7 +280,7 @@ export const HowToUseSection: React.FC = () => {
                     <button
                       type="button"
                       onClick={nextStep}
-                      className="w-8 h-8 rounded-full flex items-center justify-center bg-burgundy hover:bg-burgundy-dark text-white transition-colors"
+                      className="w-8 h-8 rounded-full flex items-center justify-center bg-burgundy hover:bg-burgundy/90 text-white transition-colors"
                       aria-label="Next step"
                     >
                       <ChevronRight className="w-4 h-4" />
@@ -286,23 +294,27 @@ export const HowToUseSection: React.FC = () => {
                 </p>
 
                 {/* Key Spec Highlight */}
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 text-2xs sm:text-xs text-burgundy-200 font-semibold">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-burgundy-400 flex-shrink-0" />
-                  <span>{current.spec}</span>
-                </div>
+                {current.spec && (
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-white/10 text-2xs sm:text-xs text-white font-semibold">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-white flex-shrink-0" />
+                    <span>{current.spec}</span>
+                  </div>
+                )}
 
                 {/* Master Bodyshop Tip Box */}
-                <div className="p-3 rounded-xl bg-burgundy-950/70 border border-burgundy-500/40 text-xs flex items-start gap-2.5">
-                  <Info className="w-4 h-4 text-burgundy-400 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold text-burgundy-300 uppercase tracking-wider text-3xs block mb-0.5">
-                      Master Workshop Recommendation:
-                    </span>
-                    <p className="text-slate-300 leading-snug font-normal text-2xs sm:text-xs">
-                      {current.proTip}
-                    </p>
+                {current.proTip && (
+                  <div className="p-3 rounded-xl bg-burgundy/40 border border-burgundy text-xs flex items-start gap-2.5">
+                    <Info className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-white uppercase tracking-wider text-3xs block mb-0.5">
+                        Master Workshop Recommendation:
+                      </span>
+                      <p className="text-slate-200 leading-snug font-normal text-2xs sm:text-xs">
+                        {current.proTip}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Footer Assurance */}
                 <div className="flex items-center justify-between text-3xs text-slate-400 pt-1">
@@ -311,8 +323,8 @@ export const HowToUseSection: React.FC = () => {
                     <span>Tested for Zero Pinholing</span>
                   </span>
                   <span className="flex items-center gap-1 text-slate-300">
-                    <ShieldCheck className="w-3 h-3 text-burgundy-400" />
-                    <span>Shanmugam Certified Standard</span>
+                    <ShieldCheck className="w-3 h-3 text-white" />
+                    <span>Shanmugam&trade; Certified Standard</span>
                   </span>
                 </div>
               </div>

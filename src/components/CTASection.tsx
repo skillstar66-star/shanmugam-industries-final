@@ -17,8 +17,8 @@ export const CTASection: React.FC<CTASectionProps> = ({ onRequestQuote }) => {
           className="w-full h-full object-cover object-center opacity-15 mix-blend-luminosity scale-105"
           loading="lazy"
         />
-        {/* Deep rich burgundy gradient overlay for optimal readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-burgundy-900/95 via-burgundy-800/90 to-burgundy-900/95" />
+        {/* Deep rich burgundy overlay for optimal readability */}
+        <div className="absolute inset-0 bg-burgundy/95" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -31,7 +31,7 @@ export const CTASection: React.FC<CTASectionProps> = ({ onRequestQuote }) => {
         >
           {/* Text block */}
           <div className="max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-burgundy-100 text-xs font-semibold tracking-wider uppercase">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold tracking-wider uppercase">
               <Sparkles className="w-3.5 h-3.5" />
               <span>LET'S WORK TOGETHER</span>
             </div>
@@ -40,7 +40,7 @@ export const CTASection: React.FC<CTASectionProps> = ({ onRequestQuote }) => {
               Need the Right Solution for Your Project?
             </h2>
 
-            <p className="text-base sm:text-lg text-burgundy-100/90 leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-xl">
               Get in touch with our team for product information, technical support and customized solutions.
             </p>
           </div>
@@ -49,7 +49,7 @@ export const CTASection: React.FC<CTASectionProps> = ({ onRequestQuote }) => {
           <div className="flex-shrink-0 w-full sm:w-auto">
             <button
               onClick={onRequestQuote}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 bg-white hover:bg-surface text-burgundy-800 font-bold text-base rounded-full shadow-xl hover:shadow-2xl transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-burgundy"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 bg-white hover:bg-surface text-burgundy font-bold text-base rounded-full shadow-xl hover:shadow-2xl transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-burgundy"
             >
               <span>Request a Quote</span>
               <ArrowRight className="w-5 h-5 text-burgundy" />

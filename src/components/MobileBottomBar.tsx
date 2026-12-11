@@ -1,5 +1,6 @@
 import React from 'react';
 import { Home, Package, Wrench, MessageCircle, Send } from 'lucide-react';
+import { getWhatsAppUrl } from '../data/contactInfo';
 
 interface MobileBottomBarProps {
   activeSection: string;
@@ -19,10 +20,12 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
   ];
 
   const handleWhatsApp = () => {
-    const text = encodeURIComponent(
-      'Hello Shanmugam Industries, I am inquiring from your website about your automotive body fillers and metal paste solutions.'
+    window.open(
+      getWhatsAppUrl(
+        'Hello Shanmugam Industries™, I am inquiring from your website about your automotive body fillers and metal paste solutions.'
+      ),
+      '_blank'
     );
-    window.open(`https://wa.me/919876543210?text=${text}`, '_blank');
   };
 
   return (
@@ -79,7 +82,7 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
         <button
           type="button"
           onClick={onRequestQuote}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-burgundy hover:bg-burgundy-800 text-white font-bold text-xs shadow-md active:scale-95 transition-all"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-burgundy hover:bg-burgundy/90 text-white font-bold text-xs shadow-md active:scale-95 transition-all"
         >
           <Send className="w-3.5 h-3.5" />
           <span>Quote</span>

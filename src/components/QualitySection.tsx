@@ -28,9 +28,9 @@ export const QualitySection: React.FC = () => {
       {/* Decorative Bottom-Right Angled Burgundy Ribbon Accent */}
       <div className="absolute -bottom-6 -right-6 w-32 h-32 pointer-events-none opacity-90 hidden sm:block">
         <svg viewBox="0 0 120 120" fill="none" className="w-full h-full">
-          <polygon points="120,40 120,120 40,120 70,80" fill="#65002F" />
-          <polygon points="120,10 120,35 65,120 45,120" fill="#85003F" />
-          <polygon points="110,0 120,0 120,5 35,120 20,120" fill="#B00E4A" />
+          <polygon points="120,40 120,120 40,120 70,80" fill="#4A001F" />
+          <polygon points="120,10 120,35 65,120 45,120" fill="#4A001F" opacity="0.75" />
+          <polygon points="110,0 120,0 120,5 35,120 20,120" fill="#4A001F" opacity="0.5" />
         </svg>
       </div>
 
@@ -52,7 +52,7 @@ export const QualitySection: React.FC = () => {
                   <source srcSet="/images/quality-collage.webp" type="image/webp" />
                   <img
                     src="/images/quality-collage.png"
-                    alt="Shanmugam Industries Modern Manufacturing Facility, Laboratory Testing, and Quality Inspection"
+                    alt="Shanmugam Industries™ Modern Manufacturing Facility, Laboratory Testing, and Quality Inspection"
                     className="w-full h-auto object-cover"
                     loading="lazy"
                   />
@@ -105,11 +105,11 @@ export const QualitySection: React.FC = () => {
                       delay: 0.35 + idx * 0.12,
                       ease: smoothEase
                     }}
-                    className="group flex items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-card-hover hover:border-burgundy-200 transition-all duration-300"
+                    className="group flex items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-card-hover hover:border-burgundy/40 transition-all duration-300"
                   >
                     <div className="flex items-start gap-4 flex-1">
-                      {/* Pink/Burgundy Circular Icon Badge */}
-                      <div className="w-12 h-12 rounded-full bg-burgundy-50 border border-burgundy-100 flex items-center justify-center text-burgundy flex-shrink-0 mt-0.5 group-hover:bg-burgundy group-hover:text-white transition-colors duration-200">
+                      {/* Burgundy Circular Icon Badge */}
+                      <div className="w-12 h-12 rounded-full bg-burgundy/10 border border-burgundy/20 flex items-center justify-center text-burgundy flex-shrink-0 mt-0.5 group-hover:bg-burgundy group-hover:text-white transition-colors duration-200">
                         <Icon className="w-5 h-5" />
                       </div>
 

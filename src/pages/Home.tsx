@@ -2,8 +2,6 @@ import React from 'react';
 import { Hero } from '../components/Hero';
 import { ProductsSection } from '../components/ProductsSection';
 import { QualitySection } from '../components/QualitySection';
-import { CertificationsSection } from '../components/CertificationsSection';
-import { ProductComparisonSection } from '../components/ProductComparisonSection';
 import { AboutSection } from '../components/AboutSection';
 import { DownloadCatalogueSection } from '../components/DownloadCatalogueSection';
 import { IndustriesSection } from '../components/IndustriesSection';
@@ -46,14 +44,6 @@ export const Home: React.FC<HomeProps> = ({
 
       {/* 8. Quality & Manufacturing Section */}
       <QualitySection />
-
-      {/* Global Compliance: Certifications & Lab Reports */}
-      <CertificationsSection />
-
-      {/* For Dealers & Professionals: Product Comparison */}
-      <ProductComparisonSection
-        onRequestQuote={(productName) => onRequestQuote(productName)}
-      />
 
       {/* About Section */}
       <AboutSection

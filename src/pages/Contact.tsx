@@ -8,11 +8,11 @@ export const Contact: React.FC = () => {
       {/* Header */}
       <section className="bg-surface py-12 border-b border-surface-border text-center">
         <div className="max-w-4xl mx-auto px-4">
-          <div className="inline-block px-3 py-1 rounded bg-burgundy-50 border border-burgundy-100 text-burgundy text-xs font-semibold tracking-wider uppercase mb-3">
+          <div className="inline-block px-3 py-1 rounded bg-burgundy/10 border border-burgundy/20 text-burgundy text-xs font-semibold tracking-wider uppercase mb-3">
             CONTACT & QUOTATIONS
           </div>
           <h1 className="text-4xl font-extrabold text-navy tracking-tight mb-4">
-            Talk to Shanmugam Industries
+            Talk to Shanmugam Industries&trade;
           </h1>
           <p className="text-base text-body max-w-2xl mx-auto">
             Connect directly with our chemical formulation engineers and regional distribution representatives.
@@ -38,7 +38,7 @@ export const Contact: React.FC = () => {
                 <span>Do you offer free workshop trial samples?</span>
               </h3>
               <p className="text-sm text-body leading-relaxed">
-                Yes. For verified commercial bodyshops, collision paint workshops, and bulk distributors, we provide evaluation sample packs of our Automotive Body Filler and Metal Paste upon request.
+                Yes. For verified commercial bodyshops, collision paint workshops, and bulk distributors, we provide evaluation sample packs of our SMG Body Fillers and Metal Pastes upon request.
               </p>
             </div>
 

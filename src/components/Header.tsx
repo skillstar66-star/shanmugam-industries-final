@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, Mail, Phone, Clock, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowRight, Mail, Phone, Clock, Sparkles, MapPin } from 'lucide-react';
+import { CONTACT_INFO } from '../data/contactInfo';
 
 interface HeaderProps {
   activeSection: string;
@@ -41,57 +42,65 @@ export const Header: React.FC<HeaderProps> = ({
     <div className="flex items-center gap-6 sm:gap-10 whitespace-nowrap text-3xs sm:text-xs font-semibold tracking-wide text-white/95">
       {/* Email */}
       <a
-        href="mailto:info@shanmugam.in"
-        className="inline-flex items-center gap-1.5 hover:text-rose-200 transition-colors py-0.5 group"
-        title="Send email to info@shanmugam.in"
+        href={CONTACT_INFO.emailHref}
+        className="inline-flex items-center gap-1.5 hover:text-white/80 transition-colors py-0.5 group"
+        title={`Send email to ${CONTACT_INFO.email}`}
       >
-        <Mail className="w-3.5 h-3.5 text-rose-300 group-hover:scale-110 transition-transform flex-shrink-0" />
-        <span>info@shanmugam.in</span>
+        <Mail className="w-3.5 h-3.5 text-white group-hover:scale-110 transition-transform flex-shrink-0" />
+        <span>{CONTACT_INFO.email}</span>
       </a>
 
-      <span className="w-1.5 h-1.5 rounded-full bg-rose-400/60 inline-block" />
+      <span className="w-1.5 h-1.5 rounded-full bg-white/40 inline-block" />
 
       {/* Phone Number */}
       <a
-        href="tel:+919876543210"
-        className="inline-flex items-center gap-1.5 hover:text-rose-200 transition-colors py-0.5 group"
-        title="Call +91 98765 43210"
+        href={CONTACT_INFO.phoneHref}
+        className="inline-flex items-center gap-1.5 hover:text-white/80 transition-colors py-0.5 group"
+        title={`Call ${CONTACT_INFO.phone}`}
       >
-        <Phone className="w-3.5 h-3.5 text-rose-300 group-hover:scale-110 transition-transform flex-shrink-0" />
-        <span>+91 98765 43210</span>
+        <Phone className="w-3.5 h-3.5 text-white group-hover:scale-110 transition-transform flex-shrink-0" />
+        <span>{CONTACT_INFO.phone}</span>
       </a>
 
-      <span className="w-1.5 h-1.5 rounded-full bg-rose-400/60 inline-block" />
+      <span className="w-1.5 h-1.5 rounded-full bg-white/40 inline-block" />
+
+      {/* Address */}
+      <div className="inline-flex items-center gap-1.5 text-white/90">
+        <MapPin className="w-3.5 h-3.5 text-white flex-shrink-0" />
+        <span>{CONTACT_INFO.address}</span>
+      </div>
+
+      <span className="w-1.5 h-1.5 rounded-full bg-white/40 inline-block" />
 
       {/* Working Hours */}
       <div className="inline-flex items-center gap-1.5 text-white/90">
-        <Clock className="w-3.5 h-3.5 text-rose-300 flex-shrink-0" />
-        <span>Mon – Sat: 9:00 AM – 6:00 PM</span>
+        <Clock className="w-3.5 h-3.5 text-white flex-shrink-0" />
+        <span>Mon – Sat: {CONTACT_INFO.businessHours}</span>
       </div>
 
-      <span className="w-1.5 h-1.5 rounded-full bg-rose-400/60 inline-block" />
+      <span className="w-1.5 h-1.5 rounded-full bg-white/40 inline-block" />
 
-      {/* ISO & Brand Tag */}
-      <div className="inline-flex items-center gap-1.5 text-rose-200 font-bold">
-        <Sparkles className="w-3.5 h-3.5 text-rose-300 flex-shrink-0" />
-        <span>ISO 9001:2015 Certified &bull; Automotive Surface Refinishing Solutions</span>
+      {/* Brand Tag */}
+      <div className="inline-flex items-center gap-1.5 text-white font-bold">
+        <Sparkles className="w-3.5 h-3.5 text-white flex-shrink-0" />
+        <span>Automotive Surface Refinishing Solutions</span>
       </div>
 
-      <span className="w-1.5 h-1.5 rounded-full bg-rose-400/60 inline-block" />
+      <span className="w-1.5 h-1.5 rounded-full bg-white/40 inline-block" />
 
       {/* Wholesale & Dealership Note */}
       <span className="text-white/80">
         Direct Factory Dispatch &bull; Pan-India & Export Supply
       </span>
 
-      <span className="w-1.5 h-1.5 rounded-full bg-rose-400/60 inline-block" />
+      <span className="w-1.5 h-1.5 rounded-full bg-white/40 inline-block" />
     </div>
   );
 
   return (
     <header className="sticky top-0 z-50 transition-all duration-300 shadow-sm">
       {/* 1. Animated Continuous Marquee Strip (Above Nav Bar) */}
-      <div className="bg-gradient-to-r from-[#500025] via-[#85003F] to-[#500025] border-b border-burgundy-950/40 py-1.5 sm:py-2 text-white overflow-hidden relative select-none">
+      <div className="bg-burgundy border-b border-burgundy py-1.5 sm:py-2 text-white overflow-hidden relative select-none">
         <div className="flex overflow-hidden">
           {/* First Scrolling Block */}
           <div className="animate-marquee items-center pr-6 sm:pr-10">
@@ -117,14 +126,20 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex-shrink-0">
             <button
               onClick={() => handleNavClick('home')}
-              className="flex items-center text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy rounded-sm"
-              aria-label="Shanmugam Industries Home"
+              className="flex items-start text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy rounded-sm"
+              aria-label="Shanmugam Industries™ Home"
             >
               <img
                 src="/images/shanmugam-logo.png"
-                alt="Shanmugam Industries - Build for perfect finishes"
+                alt="Shanmugam Industries™ - Build for perfect finishes"
                 className="h-10 sm:h-12 w-auto max-w-[210px] sm:max-w-[230px] object-contain transition-transform duration-200"
               />
+              <span
+                className="text-[10px] sm:text-xs font-extrabold text-navy leading-none -ml-1.5 mt-0.5 sm:mt-1 select-none"
+                aria-hidden="true"
+              >
+                &trade;
+              </span>
             </button>
           </div>
 
@@ -156,7 +171,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="hidden sm:flex items-center">
             <button
               onClick={onRequestQuote}
-              className="group inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-burgundy hover:bg-burgundy-800 text-white text-sm font-semibold rounded-full shadow-sm transition-all duration-200 hover:shadow active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-burgundy"
+              className="group inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-burgundy hover:bg-burgundy/90 text-white text-sm font-semibold rounded-full shadow-sm transition-all duration-200 hover:shadow active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-burgundy"
             >
               <span>Request a Quote</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -190,7 +205,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() => handleNavClick(item.id)}
                   className={`flex items-center justify-between w-full px-3 py-2.5 rounded-md text-base font-medium text-left ${
                     isActive
-                      ? 'bg-burgundy-50 text-burgundy font-semibold'
+                      ? 'bg-burgundy/10 text-burgundy font-semibold'
                       : 'text-navy hover:bg-surface hover:text-burgundy'
                   }`}
                 >
@@ -206,7 +221,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setMobileMenuOpen(false);
                 onRequestQuote();
               }}
-              className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-burgundy hover:bg-burgundy-800 text-white font-semibold rounded-full shadow-sm transition-colors text-sm"
+              className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-burgundy hover:bg-burgundy/90 text-white font-semibold rounded-full shadow-sm transition-colors text-sm"
             >
               <span>Request a Quote</span>
               <ArrowRight className="w-4 h-4" />
