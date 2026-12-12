@@ -25,6 +25,11 @@ export interface ProductStorageInfo {
   shelfLife: string;
 }
 
+export interface ProductFaq {
+  question: string;
+  answer: string;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -33,6 +38,9 @@ export interface Product {
   image: string;
   shortDesc: string;
   fullDesc: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  keywords?: string[];
   specs: ProductSpec[];
   benefits: string[];
   uses: string;
@@ -42,6 +50,7 @@ export interface Product {
   howToUseSteps?: ProductHowToStep[];
   applicationProcedure?: ProductApplicationProcedure;
   storageInfo?: ProductStorageInfo;
+  faqs?: ProductFaq[];
 }
 
 export interface QuoteFormData {

@@ -1,18 +1,33 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ALL_PRODUCTS } from '../data/productsData';
 import { ProductCard } from '../components/ProductCard';
 import { Product } from '../types';
 import { Search, ShieldCheck } from 'lucide-react';
 import { CTASection } from '../components/CTASection';
+import { SeoHead, SITE_ORIGIN } from '../components/SeoHead';
 
 interface ProductsPageProps {
   onSelectProduct: (product: Product) => void;
   onRequestQuote: (productName?: string) => void;
 }
 
+const CATALOG_FAQS = [
+  {
+    question: 'Which SMG product should I choose for deep car dents vs. final finishing?',
+    answer:
+      'Use SMG Dent Max Filler or SMG Auto Smooth Body Filler for deep dents and panel reshaping, SMG Light Weight Body Filler for fast-sanding vertical panels, and SMG Polyester Putty as a fine skim coat to remove micro-pinholes before primer.',
+  },
+  {
+    question: 'When should I use SMG Metal Paste instead of Automotive Body Filler?',
+    answer:
+      'Use SMG Car Patch, SMG White Metal Paste, or SMG Maxfill Paste on bare metal structural repairs, rusted patches, two-wheeler tanks, and high-vibration commercial vehicle metal panels.',
+  },
+];
+
 export const Products: React.FC<ProductsPageProps> = ({
   onSelectProduct,
-  onRequestQuote
+  onRequestQuote,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -30,6 +45,38 @@ export const Products: React.FC<ProductsPageProps> = ({
 
   return (
     <main className="pt-8">
+      <SeoHead
+        title="SMG Product Catalog: Body Fillers, Metal Pastes & Polyester Putty | Shanmugam Industries™"
+        description="Explore all 7 SMG automotive refinish products by Shanmugam Industries™: Car Patch, White Metal Paste, Maxfill Paste, Dent Max Filler, Auto Smooth, Light Weight Body Filler & Polyester Putty."
+        canonicalPath="/products"
+        keywords="SMG products catalog, 2K polyester body filler India, metal paste wholesale, automotive putty 200g 1kg 2kg 3kg, Shanmugam Industries Coimbatore"
+        jsonLd={[
+          {
+            '@type': 'CollectionPage',
+            url: `${SITE_ORIGIN}/products`,
+            name: 'SMG Automotive Refinish Formulations Catalog',
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: ALL_PRODUCTS.length,
+              itemListElement: ALL_PRODUCTS.map((prod, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                url: `${SITE_ORIGIN}/products/${prod.id}`,
+                name: prod.name,
+              })),
+            },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: CATALOG_FAQS.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+        ]}
+      />
+
       {/* Header */}
       <section className="bg-surface py-12 border-b border-surface-border text-center">
         <div className="max-w-4xl mx-auto px-4">
@@ -40,7 +87,7 @@ export const Products: React.FC<ProductsPageProps> = ({
             Industrial Automotive Refinish Formulations
           </h1>
           <p className="text-base text-body max-w-2xl mx-auto">
-            Explore our comprehensive range of high-performance automotive body fillers, metallic pastes, and specialty repair compounds.
+            Explore our comprehensive range of high-performance automotive body fillers, metallic pastes, and specialty repair compounds manufactured in Coimbatore, India.
           </p>
         </div>
       </section>
@@ -113,10 +160,58 @@ export const Products: React.FC<ProductsPageProps> = ({
         </div>
       </section>
 
+      {/* Quick Comparison Matrix (AEO / GEO Structured Reference) */}
+      <section className="py-14 bg-white border-t border-surface-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-8">
+            <span className="text-xs font-bold uppercase tracking-wider text-burgundy">
+              SELECTION GUIDE
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight mt-1 mb-2">
+              Compare SMG Body Fillers &amp; Metal Pastes
+            </h2>
+            <p className="text-sm text-body">
+              Quick technical comparison of cure times, mixing ratios, and available pack sizes across all 7 formulations.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-surface-border shadow-2xs">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead className="bg-surface text-navy font-bold border-b border-surface-border">
+                <tr>
+                  <th className="py-3.5 px-4">Product Name</th>
+                  <th className="py-3.5 px-4">Category</th>
+                  <th className="py-3.5 px-4">Dry / Sand Time</th>
+                  <th className="py-3.5 px-4">Mix Ratio</th>
+                  <th className="py-3.5 px-4">Pack Sizes</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-surface-border bg-white">
+                {ALL_PRODUCTS.map((prod) => (
+                  <tr key={prod.id} className="hover:bg-surface-light/70 transition-colors">
+                    <td className="py-3 px-4 font-bold text-navy whitespace-nowrap">
+                      <Link to={`/products/${prod.id}`} className="hover:text-burgundy underline-offset-2 hover:underline">
+                        {prod.name}
+                      </Link>
+                    </td>
+                    <td className="py-3 px-4 text-body whitespace-nowrap">{prod.category}</td>
+                    <td className="py-3 px-4 text-navy">{prod.specs[1]?.val}</td>
+                    <td className="py-3 px-4 text-body">{prod.specs[2]?.val}</td>
+                    <td className="py-3 px-4 font-semibold text-burgundy whitespace-nowrap">
+                      {prod.packSizes.join(', ')}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* Quality Notice */}
-      <section className="py-12 bg-white border-t border-surface-border">
+      <section className="py-12 bg-surface-light border-t border-surface-border">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-navy bg-surface px-4 py-2 rounded-lg border border-surface-border mb-3">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-navy bg-white px-4 py-2 rounded-lg border border-surface-border mb-3">
             <ShieldCheck className="w-5 h-5 text-burgundy" />
             <span>Industrial Packaging & Private Label Support</span>
           </div>

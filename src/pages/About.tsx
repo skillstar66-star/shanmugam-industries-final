@@ -2,6 +2,7 @@ import React from 'react';
 import { AboutSection } from '../components/AboutSection';
 import { QualitySection } from '../components/QualitySection';
 import { CTASection } from '../components/CTASection';
+import { SeoHead, SITE_ORIGIN } from '../components/SeoHead';
 import { ShieldCheck, Target, Award } from 'lucide-react';
 
 interface AboutProps {
@@ -11,6 +12,20 @@ interface AboutProps {
 export const About: React.FC<AboutProps> = ({ onRequestQuote }) => {
   return (
     <main className="pt-8">
+      <SeoHead
+        title="About Shanmugam Industries™ | Body Filler Manufacturer in Karamadai, Coimbatore"
+        description="Learn about Shanmugam Industries™ (SMG) in Karamadai, Coimbatore—manufacturing 2K polyester body fillers, metal pastes, and automotive finishing putties with batch-tested precision."
+        canonicalPath="/about"
+        keywords="About Shanmugam Industries, automotive putty manufacturer Coimbatore, body filler factory Karamadai, SMG refinish manufacturer India"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          url: `${SITE_ORIGIN}/about`,
+          name: 'About Shanmugam Industries™',
+          mainEntity: { '@id': `${SITE_ORIGIN}/#organization` },
+        }}
+      />
+
       {/* Page Title Header */}
       <section className="bg-surface py-12 border-b border-surface-border text-center">
         <div className="max-w-4xl mx-auto px-4">
@@ -21,7 +36,7 @@ export const About: React.FC<AboutProps> = ({ onRequestQuote }) => {
             About Shanmugam Industries&trade;
           </h1>
           <p className="text-base text-body max-w-2xl mx-auto">
-            A dedicated manufacturer delivering professional automotive body fillers, high-strength metal paste, and premium surface finishing compounds.
+            A dedicated manufacturer in Karamadai, Coimbatore delivering professional automotive body fillers, high-strength metal paste, and premium surface finishing compounds across India.
           </p>
         </div>
       </section>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.shanmugamindustries.in/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.shanmugamindustries.in/images/hero-smg-products.jpg</image:loc>
+      <image:title>Shanmugam Industries SMG Automotive Body Fillers and Metal Pastes</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.shanmugamindustries.in/products</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.shanmugamindustries.in/about</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.shanmugamindustries.in/contact</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.shanmugamindustries.in/products/smg-car-patch</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.shanmugamindustries.in/images/products/smg-car-patch.png</image:loc>
+      <image:title>SMG Car Patch Reinforced Patch Repair Compound</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.shanmugamindustries.in/products/smg-white-metal-paste</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.shanmugamindustries.in/images/products/smg-white-metal-paste.png</image:loc>
+      <image:title>SMG White Metal Paste Polyester Metal Compound</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.shanmugamindustries.in/products/smg-maxfill-paste</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.shanmugamindustries.in/images/products/smg-maxfill-paste.png</image:loc>
+      <image:title>SMG Maxfill Paste Automotive Filling Paste</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.shanmugamindustries.in/products/smg-dent-max-filler</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.shanmugamindustries.in/images/products/smg-dent-max-filler.png</image:loc>
+      <image:title>SMG Dent Max Filler 2K Polyester Dent Filler</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.shanmugamindustries.in/products/smg-auto-smooth-body-filler</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.shanmugamindustries.in/images/products/smg-auto-smooth-body-filler.png</image:loc>
+      <image:title>SMG Auto Smooth Body Filler Smooth 2K Polyester Body Filler</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.shanmugamindustries.in/products/smg-light-weight-body-filler</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.shanmugamindustries.in/images/products/smg-light-weight-body-filler.png</image:loc>
+      <image:title>SMG Light Weight Body Filler Lightweight Polyester Body Filler</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.shanmugamindustries.in/products/smg-polyester-putty</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.shanmugamindustries.in/images/products/smg-polyester-putty.png</image:loc>
+      <image:title>SMG Polyester Putty Fine-Grade Polyester Finishing Putty</image:title>
+    </image:image>
+  </url>
+</urlset>

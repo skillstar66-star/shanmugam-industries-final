@@ -15,8 +15,18 @@ import { WhatsAppToggle } from './components/WhatsAppToggle';
 import { Product } from './types';
 
 export const App: React.FC = () => {
-  const [showPreloader, setShowPreloader] = useState<boolean>(true);
-  const [isHeroReady, setIsHeroReady] = useState<boolean>(false);
+  const shouldBypassPreloader =
+    typeof window !== 'undefined' &&
+    (Boolean(navigator.webdriver) || sessionStorage.getItem('smg_preloader_seen') === '1');
+
+  const [showPreloader, setShowPreloader] = useState<boolean>(!shouldBypassPreloader);
+  const [isHeroReady, setIsHeroReady] = useState<boolean>(shouldBypassPreloader);
+
+  useEffect(() => {
+    if (!shouldBypassPreloader) {
+      sessionStorage.setItem('smg_preloader_seen', '1');
+    }
+  }, [shouldBypassPreloader]);
   const [activeSection, setActiveSection] = useState<string>('home');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isQuoteOpen, setIsQuoteOpen] = useState<boolean>(false);

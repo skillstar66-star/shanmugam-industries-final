@@ -19,6 +19,7 @@ import {
 import { ALL_PRODUCTS } from '../data/productsData';
 import { CONTACT_INFO, getWhatsAppUrl } from '../data/contactInfo';
 import { HowToUseSection } from '../components/HowToUseSection';
+import { SeoHead, SITE_ORIGIN } from '../components/SeoHead';
 
 interface ProductDetailPageProps {
   onRequestQuote: (productName?: string) => void;
@@ -42,6 +43,12 @@ export const ProductDetail: React.FC<ProductDetailPageProps> = ({ onRequestQuote
   if (!product) {
     return (
       <main className="min-h-[70vh] flex items-center justify-center py-20 px-4 bg-surface-light text-center">
+        <SeoHead
+          title="Product Not Found | Shanmugam Industries™"
+          description="The requested SMG automotive refinish product could not be found."
+          canonicalPath="/products"
+          noIndex
+        />
         <div className="max-w-md mx-auto space-y-4">
           <div className="w-16 h-16 rounded-full bg-burgundy/10 border border-burgundy/25 text-burgundy flex items-center justify-center mx-auto">
             <HelpCircle className="w-8 h-8" />
@@ -135,8 +142,65 @@ Website: ${CONTACT_INFO.website}
     URL.revokeObjectURL(url);
   };
 
+  const productJsonLd: Record<string, unknown>[] = [
+    {
+      '@type': 'Product',
+      name: product.name,
+      sku: product.id,
+      image: `${SITE_ORIGIN}${product.image}`,
+      description: product.fullDesc,
+      category: product.category,
+      brand: {
+        '@type': 'Brand',
+        name: 'SMG - Shanmugam Industries™',
+      },
+      manufacturer: { '@id': `${SITE_ORIGIN}/#organization` },
+      additionalProperty: product.specs.map((spec) => ({
+        '@type': 'PropertyValue',
+        name: spec.label,
+        value: spec.val,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_ORIGIN}/products` },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: product.name,
+          item: `${SITE_ORIGIN}/products/${product.id}`,
+        },
+      ],
+    },
+  ];
+
+  if (product.faqs && product.faqs.length > 0) {
+    productJsonLd.push({
+      '@type': 'FAQPage',
+      mainEntity: product.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
   return (
     <main className="bg-white min-h-screen pt-4 pb-20">
+      <SeoHead
+        title={product.seoTitle || `${product.name} | Shanmugam Industries™`}
+        description={product.seoDescription || product.shortDesc}
+        canonicalPath={`/products/${product.id}`}
+        keywords={product.keywords?.join(', ')}
+        ogImage={product.image}
+        ogType="product"
+        jsonLd={productJsonLd}
+      />
       {/* 1. Breadcrumb Navigation Bar */}
       <nav aria-label="Breadcrumb" className="bg-surface-light border-b border-surface-border py-3.5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -493,6 +557,39 @@ Website: ${CONTACT_INFO.website}
           </div>
         </div>
       </section>
+
+      {/* 3b. Product-Specific FAQs (AEO / GEO) */}
+      {product.faqs && product.faqs.length > 0 && (
+        <section className="py-12 sm:py-16 bg-white border-b border-surface-border">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-8">
+              <span className="text-xs font-bold uppercase tracking-wider text-burgundy">
+                TECHNICAL QUESTIONS &amp; ANSWERS
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-navy tracking-tight mt-1">
+                Frequently Asked Questions about {product.name}
+              </h2>
+            </div>
+
+            <div className="space-y-4 text-left">
+              {product.faqs.map((faq) => (
+                <div
+                  key={faq.question}
+                  className="p-5 rounded-xl border border-surface-border bg-surface-light"
+                >
+                  <h3 className="text-sm sm:text-base font-bold text-navy mb-1.5 flex items-start gap-2">
+                    <HelpCircle className="w-4 h-4 text-burgundy flex-shrink-0 mt-0.5" />
+                    <span>{faq.question}</span>
+                  </h3>
+                  <p className="text-xs sm:text-sm text-body leading-relaxed pl-6">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 4. Complementary & Related Formulations */}
       <section className="py-14 sm:py-20 bg-white">
