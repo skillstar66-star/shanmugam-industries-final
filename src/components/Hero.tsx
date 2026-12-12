@@ -38,7 +38,7 @@ export const Hero: React.FC<HeroProps> = ({
         </picture>
 
         {/* Soft white gradient mask on left ensuring crystal-clear text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/30 md:via-white/80 md:to-transparent lg:w-[58%]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/30 md:via-white/85 md:to-transparent lg:w-[54%]" />
 
         {/* Vertical gradient on small mobile devices */}
         <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/60 to-transparent sm:hidden" />

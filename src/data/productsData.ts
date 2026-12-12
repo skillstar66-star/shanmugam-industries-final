@@ -161,7 +161,7 @@ export const ALL_PRODUCTS: Product[] = [
     id: 'smg-car-patch',
     name: 'SMG Car Patch',
     ...METAL_PASTE_CONTENT,
-    image: '/images/products/smg-car-patch.jpeg',
+    image: '/images/products/smg-car-patch.png',
     specs: [
       { label: 'Base Type', val: 'Reinforced Patch Repair Compound' },
       { label: 'Dry Time', val: 'Initial: 8 mins | Full Cure: 30-45 mins' },
@@ -177,7 +177,7 @@ export const ALL_PRODUCTS: Product[] = [
     id: 'smg-white-metal-paste',
     name: 'SMG White Metal Paste',
     ...METAL_PASTE_CONTENT,
-    image: '/images/products/smg-white-metal-paste.jpeg',
+    image: '/images/products/smg-white-metal-paste.png',
     specs: [
       { label: 'Base Type', val: 'Polyester Metal Compound' },
       { label: 'Dry Time', val: 'Initial: 8 mins | Sandable: 25-40 mins' },
@@ -193,7 +193,7 @@ export const ALL_PRODUCTS: Product[] = [
     id: 'smg-maxfill-paste',
     name: 'SMG Maxfill Paste',
     ...METAL_PASTE_CONTENT,
-    image: '/images/products/smg-maxfill-paste.jpeg',
+    image: '/images/products/smg-maxfill-paste.png',
     specs: [
       { label: 'Base Type', val: 'Specialized Automotive Filling Paste' },
       { label: 'Dry Time', val: 'Initial: 6-8 mins | Sandable: 20-35 mins' },
@@ -210,7 +210,7 @@ export const ALL_PRODUCTS: Product[] = [
     name: 'SMG Dent Max Filler',
     ...BODY_FILLER_CONTENT,
     tag: 'Advanced Dent Filling Solution',
-    image: '/images/products/smg-dent-max-filler.jpeg',
+    image: '/images/products/smg-dent-max-filler.png',
     specs: [
       { label: 'Base Type', val: '2K Polyester Dent Filler' },
       { label: 'Dry Time', val: 'Initial: 6 mins | Sandable: 20-30 mins' },
@@ -226,7 +226,7 @@ export const ALL_PRODUCTS: Product[] = [
     name: 'SMG Auto Smooth Body Filler',
     ...BODY_FILLER_CONTENT,
     tag: 'The Foundation of Better Body Restoration',
-    image: '/images/products/smg-auto-smooth-body-filler.jpeg',
+    image: '/images/products/smg-auto-smooth-body-filler.png',
     specs: [
       { label: 'Base Type', val: 'Smooth 2K Polyester Body Filler' },
       { label: 'Dry Time', val: 'Initial: 5-6 mins | Sandable: 20-30 mins' },
@@ -242,7 +242,7 @@ export const ALL_PRODUCTS: Product[] = [
     name: 'SMG Light Weight Body Filler',
     ...BODY_FILLER_CONTENT,
     tag: 'Lighter Application. Better Bodywork.',
-    image: '/images/products/smg-light-weight-body-filler.jpeg',
+    image: '/images/products/smg-light-weight-body-filler.png',
     specs: [
       { label: 'Base Type', val: 'Lightweight Polyester Body Filler' },
       { label: 'Dry Time', val: 'Initial: 5 mins | Sandable: 15-25 mins' },
@@ -258,7 +258,7 @@ export const ALL_PRODUCTS: Product[] = [
     name: 'SMG Polyester Putty',
     ...BODY_FILLER_CONTENT,
     tag: 'The Final Touch to a Perfect Surface',
-    image: '/images/products/smg-polyester-putty.jpeg',
+    image: '/images/products/smg-polyester-putty.png',
     specs: [
       { label: 'Base Type', val: 'Fine-Grade Polyester Finishing Putty' },
       { label: 'Dry Time', val: 'Initial: 5 mins | Ready to Prime: 20-25 mins' },
