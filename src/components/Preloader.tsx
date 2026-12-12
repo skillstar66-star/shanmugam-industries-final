@@ -7,28 +7,30 @@ interface PreloaderProps {
   minDuration?: number; // total duration in ms (~2200ms)
 }
 
-// 17 letters extracted from the user's official wordmark logo
+// Letters extracted from the official wordmark logo
 const SHANMUGAM_LETTERS = [
-  { id: 0, char: 'S', isBurgundy: false },
-  { id: 1, char: 'H', isBurgundy: false },
-  { id: 2, char: 'A', isBurgundy: true }, // Burgundy Stylized Apex
-  { id: 3, char: 'N', isBurgundy: false },
-  { id: 4, char: 'M', isBurgundy: false },
-  { id: 5, char: 'U', isBurgundy: false },
-  { id: 6, char: 'G', isBurgundy: false },
-  { id: 7, char: 'A', isBurgundy: true }, // Burgundy Stylized Apex
-  { id: 8, char: 'M', isBurgundy: false },
+  { id: 0, char: 'S', src: '/images/letters/letter_0.png', isBurgundy: false },
+  { id: 1, char: 'H', src: '/images/letters/letter_1.png', isBurgundy: false },
+  { id: 2, char: 'A', src: '/images/letters/letter_2.png', isBurgundy: true }, // Burgundy Stylized Apex
+  { id: 3, char: 'N', src: '/images/letters/letter_3.png', isBurgundy: false },
+  { id: 4, char: 'M', src: '/images/letters/letter_4.png', isBurgundy: false },
+  { id: 5, char: 'U', src: '/images/letters/letter_5.png', isBurgundy: false },
+  { id: 6, char: 'G', src: '/images/letters/letter_6.png', isBurgundy: false },
+  { id: 7, char: 'A', src: '/images/letters/letter_7.png', isBurgundy: true }, // Burgundy Stylized Apex
+  { id: 8, char: 'M', src: '/images/letters/letter_8.png', isBurgundy: false },
 ];
 
-const INDUSTRY_LETTERS = [
-  { id: 9, char: 'I', isBurgundy: false },
-  { id: 10, char: 'N', isBurgundy: false },
-  { id: 11, char: 'D', isBurgundy: false },
-  { id: 12, char: 'U', isBurgundy: false },
-  { id: 13, char: 'S', isBurgundy: false },
-  { id: 14, char: 'T', isBurgundy: false },
-  { id: 15, char: 'R', isBurgundy: false },
-  { id: 16, char: 'Y', isBurgundy: false },
+const INDUSTRIES_LETTERS = [
+  { id: 9, char: 'I', src: '/images/letters/letter_9.png', isBurgundy: false },
+  { id: 10, char: 'N', src: '/images/letters/letter_10.png', isBurgundy: false },
+  { id: 11, char: 'D', src: '/images/letters/letter_11.png', isBurgundy: false },
+  { id: 12, char: 'U', src: '/images/letters/letter_12.png', isBurgundy: false },
+  { id: 13, char: 'S', src: '/images/letters/letter_13.png', isBurgundy: false },
+  { id: 14, char: 'T', src: '/images/letters/letter_14.png', isBurgundy: false },
+  { id: 15, char: 'R', src: '/images/letters/letter_15.png', isBurgundy: false },
+  { id: 16, char: 'I', src: '/images/letters/letter_9.png', isBurgundy: false },
+  { id: 17, char: 'E', src: '/images/letters/letter_e.png', isBurgundy: false },
+  { id: 18, char: 'S', src: '/images/letters/letter_13.png', isBurgundy: false },
 ];
 
 export const Preloader: React.FC<PreloaderProps> = ({
@@ -97,13 +99,27 @@ export const Preloader: React.FC<PreloaderProps> = ({
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-burgundy/10 border border-burgundy/20 text-burgundy text-[11px] sm:text-xs font-bold uppercase tracking-widest mb-6 sm:mb-8 shadow-2xs"
+              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-burgundy/10 border border-burgundy/20 text-burgundy text-[11px] sm:text-xs font-bold uppercase tracking-widest mb-5 sm:mb-7 shadow-2xs"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-burgundy animate-pulse" />
               <span>PRECISION SURFACE TECHNOLOGIES</span>
             </motion.div>
 
-            {/* Kinetic Letter Row: SHANMUGAM  INDUSTRY (Single Line & Center-Out Split) */}
+            {/* — SMG — Brand Emblem */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.88, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+              className="mb-3 sm:mb-4 px-4"
+            >
+              <img
+                src="/images/letters/smg-mark.png"
+                alt="SMG"
+                className="h-14 sm:h-20 md:h-24 w-auto object-contain mx-auto"
+              />
+            </motion.div>
+
+            {/* Kinetic Letter Row: SHANMUGAM  INDUSTRIES (Single Line & Center-Out Split) */}
             <div className="relative flex items-center justify-center flex-nowrap whitespace-nowrap overflow-visible mb-4 sm:mb-6 w-full max-w-4xl px-2 select-none">
               
               {/* Center Divider Spark: Illuminates then parts */}
@@ -167,9 +183,9 @@ export const Preloader: React.FC<PreloaderProps> = ({
                       className="relative flex items-center justify-center flex-shrink-0"
                     >
                       <img
-                        src={`/images/letters/letter_${letter.id}.png`}
+                        src={letter.src}
                         alt={letter.char}
-                        className={`h-6 sm:h-9 md:h-12 lg:h-14 w-auto object-contain transition-all ${
+                        className={`h-5 sm:h-8 md:h-11 lg:h-12 w-auto object-contain transition-all ${
                           letter.isBurgundy
                             ? 'drop-shadow-[0_0_12px_rgba(74,0,31,0.45)]'
                             : 'drop-shadow-xs'
@@ -196,7 +212,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
                 })}
               </motion.div>
 
-              {/* WORD 2: INDUSTRY — Slides from Center to RIGHT */}
+              {/* WORD 2: INDUSTRIES — Slides from Center to RIGHT */}
               <motion.div
                 initial={{ x: -65, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
@@ -207,14 +223,14 @@ export const Preloader: React.FC<PreloaderProps> = ({
                 }}
                 className="flex items-center gap-[2px] sm:gap-1.5 md:gap-2 flex-shrink-0"
               >
-                {INDUSTRY_LETTERS.map((letter, index) => {
+                {INDUSTRIES_LETTERS.map((letter, index) => {
                   // Letters radiate from center to right: index 0 (I) closest to center reveals first
                   const distanceFromCenter = index;
                   const letterDelay = 0.2 + distanceFromCenter * 0.04;
 
                   return (
                     <motion.div
-                      key={`industry-${letter.id}`}
+                      key={`industries-${letter.id}`}
                       initial={{
                         opacity: 0,
                         x: -24,
@@ -236,9 +252,9 @@ export const Preloader: React.FC<PreloaderProps> = ({
                       className="relative flex items-center justify-center flex-shrink-0"
                     >
                       <img
-                        src={`/images/letters/letter_${letter.id}.png`}
+                        src={letter.src}
                         alt={letter.char}
-                        className="h-6 sm:h-9 md:h-12 lg:h-14 w-auto object-contain drop-shadow-xs"
+                        className="h-5 sm:h-8 md:h-11 lg:h-12 w-auto object-contain drop-shadow-xs"
                       />
                     </motion.div>
                   );
@@ -254,7 +270,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
               </motion.div>
             </div>
 
-            {/* Subtitle with Flanking Burgundy Lines: "———— Build for perfect finishes ————" */}
+            {/* Subtitle with Flanking Burgundy Lines: "———— Built for perfect finish ————" */}
             <motion.div
               initial={{ opacity: 0, scaleX: 0.7, y: 14 }}
               animate={{ opacity: 1, scaleX: 1, y: 0 }}
@@ -267,7 +283,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
             >
               <img
                 src="/images/letters/subtitle.png"
-                alt="Build for perfect finishes"
+                alt="Built for perfect finish"
                 className="w-full h-auto max-h-7 sm:max-h-9 object-contain mx-auto drop-shadow-2xs"
               />
             </motion.div>

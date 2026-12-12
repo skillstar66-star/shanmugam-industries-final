@@ -144,8 +144,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestQuote }) =>
             <div className="inline-flex items-start bg-white p-2 sm:p-3 rounded-xl shadow-md border border-slate-200">
               <img
                 src="/images/shanmugam-logo.png"
-                alt="Shanmugam Industries™ - Build for perfect finishes"
-                className="h-8 sm:h-11 w-auto max-w-[180px] sm:max-w-[210px] object-contain"
+                alt="Shanmugam Industries™ - Built for perfect finish"
+                className="h-11 sm:h-14 w-auto max-w-[180px] sm:max-w-[220px] object-contain"
               />
               <span
                 className="text-[9px] sm:text-xs font-extrabold text-navy leading-none -ml-1 sm:-ml-1.5 mt-0.5 select-none"

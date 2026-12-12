@@ -131,8 +131,8 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <img
                 src="/images/shanmugam-logo.png"
-                alt="Shanmugam Industries™ - Build for perfect finishes"
-                className="h-10 sm:h-12 w-auto max-w-[210px] sm:max-w-[230px] object-contain transition-transform duration-200"
+                alt="Shanmugam Industries™ - Built for perfect finish"
+                className="h-12 sm:h-14 w-auto max-w-[180px] sm:max-w-[220px] object-contain transition-transform duration-200"
               />
               <span
                 className="text-[10px] sm:text-xs font-extrabold text-navy leading-none -ml-1.5 mt-0.5 sm:mt-1 select-none"
