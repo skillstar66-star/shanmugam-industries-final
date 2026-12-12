@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Download, ArrowRight, CheckCircle2, FileText, AlertCircle } from 'lucide-react';
-import { CONTACT_INFO } from '../data/contactInfo';
+
+const BROCHURE_PDF_URL = '/Shanmugam_Industries_Product_Brochure_2026.pdf';
+const BROCHURE_FILENAME = 'Shanmugam_Industries_Product_Brochure_2026.pdf';
 
 export const DownloadCatalogueSection: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -43,80 +45,12 @@ export const DownloadCatalogueSection: React.FC = () => {
       setIsSubmitting(false);
       setIsDownloaded(true);
 
-      const catalogueContent = `=====================================================
-SHANMUGAM INDUSTRIES™ - OFFICIAL PRODUCT CATALOGUE 2026
-Automotive Refinish & Chemical Manufacturing Solutions
-=====================================================
-
-Thank you for downloading the official Shanmugam Industries™ Product Catalogue.
-
-1. SMG CAR PATCH
------------------------------------------------------
-- Category: Metal Paste
-- Tagline: Powerful Repairs. Lasting Performance.
-- Summary: Easy-to-apply metal paste for automotive metal repair, filling dents, gaps, and surface imperfections on metal parts.
-- Applications: Automotive workshops, metal repair professionals, and vehicle body restoration applications.
-
-2. SMG WHITE METAL PASTE
------------------------------------------------------
-- Category: Metal Paste
-- Tagline: Powerful Repairs. Lasting Performance.
-- Summary: Easy-to-apply metal paste for automotive metal repair, filling dents, gaps, and surface imperfections on metal parts.
-- Applications: Automotive workshops, metal repair professionals, and vehicle body restoration applications.
-
-3. SMG MAXFILL PASTE
------------------------------------------------------
-- Category: Metal Paste
-- Tagline: Powerful Repairs. Lasting Performance.
-- Summary: Easy-to-apply metal paste for automotive metal repair, filling dents, gaps, and surface imperfections on metal parts.
-- Applications: Automotive workshops, metal repair professionals, and vehicle body restoration applications.
-
-4. SMG DENT MAX FILLER
------------------------------------------------------
-- Category: Automotive Body Filler
-- Tagline: Advanced Dent Filling Solution
-- Summary: Automotive body filler for repairing dents, scratches, and uneven surfaces with smooth spreading and an even, paint-ready finish.
-- Applications: Car body repairs, dent removal, and automotive refinishing for body shops and repair professionals.
-
-5. SMG AUTO SMOOTH BODY FILLER
------------------------------------------------------
-- Category: Automotive Body Filler
-- Tagline: The Foundation of Better Body Restoration
-- Summary: Automotive body filler for repairing dents, scratches, and uneven surfaces with smooth spreading and an even, paint-ready finish.
-- Applications: Car body repairs, dent removal, and automotive refinishing for body shops and repair professionals.
-
-6. SMG LIGHT WEIGHT BODY FILLER
------------------------------------------------------
-- Category: Automotive Body Filler
-- Tagline: Lighter Application. Better Bodywork.
-- Summary: Automotive body filler for repairing dents, scratches, and uneven surfaces with smooth spreading and an even, paint-ready finish.
-- Applications: Car body repairs, dent removal, and automotive refinishing for body shops and repair professionals.
-
-7. SMG POLYESTER PUTTY
------------------------------------------------------
-- Category: Automotive Body Filler
-- Tagline: The Final Touch to a Perfect Surface
-- Summary: Automotive body filler for repairing dents, scratches, and uneven surfaces with smooth spreading and an even, paint-ready finish.
-- Applications: Car body repairs, dent removal, and automotive refinishing for body shops and repair professionals.
-
------------------------------------------------------
-FACTORY INQUIRIES & BULK DEALERSHIP:
-${CONTACT_INFO.companyName}
-Address: ${CONTACT_INFO.address}
-Phone: ${CONTACT_INFO.phone}
-Email: ${CONTACT_INFO.email}
-Website: ${CONTACT_INFO.website}
------------------------------------------------------`;
-
-      const blob = new Blob([catalogueContent], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Shanmugam_Industries_Product_Catalogue_2026.txt';
+      link.href = BROCHURE_PDF_URL;
+      link.download = BROCHURE_FILENAME;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      URL.revokeObjectURL(url);
     }, 600);
   };
 
@@ -132,7 +66,7 @@ Website: ${CONTACT_INFO.website}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
-          {/* Left Column: Headline, Text & Floating 3D Catalogue Booklet */}
+          {/* Left Column: Headline, Text & Floating 3D Brochure Booklet */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -143,13 +77,13 @@ Website: ${CONTACT_INFO.website}
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-burgundy border border-white/20 text-white text-xs font-bold uppercase tracking-widest">
               <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-              DOWNLOAD CATALOGUE
+              DOWNLOAD BROCHURE
             </div>
 
             {/* Main Heading in Brand Palette */}
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
               Get Our <span className="px-2.5 py-0.5 rounded-lg bg-burgundy text-white inline-block">Product</span> <br />
-              <span className="text-white">Catalogue</span>
+              <span className="text-white">Brochure</span>
             </h2>
 
             {/* Centered/Left Burgundy Accent Bar */}
@@ -157,10 +91,10 @@ Website: ${CONTACT_INFO.website}
 
             {/* Description */}
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-lg">
-              Fill the form to download our complete product catalogue with technical specifications, product range, and pricing information.
+              Fill the form to download our complete product brochure with technical specifications, product range, and pricing information.
             </p>
 
-            {/* 3D Floating Catalogue Cover Mockup in Shanmugam Burgundy Brand Identity */}
+            {/* 3D Floating Brochure Cover Mockup in Shanmugam Burgundy Brand Identity */}
             <div className="pt-4 flex items-center justify-start">
               <motion.div
                 whileHover={{ scale: 1.04, rotate: 0 }}
@@ -188,7 +122,7 @@ Website: ${CONTACT_INFO.website}
                 <div className="relative z-10 pl-2 pb-2">
                   <div className="w-8 h-0.5 bg-white/60 mb-2 rounded-full" />
                   <p className="text-[11px] sm:text-xs font-bold text-white uppercase tracking-wider">
-                    PRODUCT CATALOGUE
+                    PRODUCT BROCHURE
                   </p>
                   <p className="text-2xs text-white/80 font-semibold mt-0.5">
                     2026 EDITION &bull; PRO LINE
@@ -211,7 +145,7 @@ Website: ${CONTACT_INFO.website}
           >
             <div className="bg-navy/80 backdrop-blur-md rounded-2xl border border-burgundy p-6 sm:p-8 lg:p-10 shadow-2xl">
               <h3 className="text-xl sm:text-2xl font-bold text-white mb-6 flex items-center justify-between">
-                <span>Download Free Catalogue</span>
+                <span>Download Free Brochure</span>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-burgundy text-white border border-white/20">
                   PDF &bull; Instant
                 </span>
@@ -223,21 +157,31 @@ Website: ${CONTACT_INFO.website}
                     <CheckCircle2 className="w-6 h-6 text-white" />
                   </div>
                   <h4 className="text-base font-bold text-white">
-                    Catalogue Download Started!
+                    Brochure Download Started!
                   </h4>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Thank you, <strong className="text-white">{formData.name}</strong>. The Shanmugam Industries&trade; 2026 Product Catalogue has been dispatched to your downloads.
+                    Thank you, <strong className="text-white">{formData.name}</strong>. The Shanmugam Industries&trade; 2026 Product Brochure has been dispatched to your downloads.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsDownloaded(false);
-                      setFormData({ name: '', phone: '', email: '', company: '' });
-                    }}
-                    className="inline-flex items-center gap-1.5 text-xs text-white/90 hover:text-white underline font-semibold pt-2"
-                  >
-                    Download another copy
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+                    <a
+                      href={BROCHURE_PDF_URL}
+                      download={BROCHURE_FILENAME}
+                      className="inline-flex items-center gap-1.5 text-xs text-white hover:text-white/80 underline font-semibold"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      Download PDF again
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsDownloaded(false);
+                        setFormData({ name: '', phone: '', email: '', company: '' });
+                      }}
+                      className="inline-flex items-center gap-1.5 text-xs text-white/90 hover:text-white underline font-semibold"
+                    >
+                      Download another copy
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -307,7 +251,7 @@ Website: ${CONTACT_INFO.website}
                       className="w-full py-3.5 px-6 rounded-full bg-burgundy hover:bg-burgundy/90 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-burgundy/30 active:scale-[0.98] transition-all disabled:opacity-70 border border-white/20"
                     >
                       <Download className="w-4 h-4" />
-                      <span>{isSubmitting ? 'Preparing Catalogue...' : 'Download Catalogue'}</span>
+                      <span>{isSubmitting ? 'Preparing Brochure...' : 'Download Brochure'}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>

@@ -1,0 +1,30 @@
+{
+  "name": "Shanmugam Industries™",
+  "short_name": "Shanmugam",
+  "description": "Precision Materials. Stronger Finishes. Automotive body fillers, metal pastes, and polyester putty refinish solutions.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#4A001F",
+  "background_color": "#4A001F",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/android-chrome-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

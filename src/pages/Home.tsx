@@ -50,7 +50,7 @@ export const Home: React.FC<HomeProps> = ({
         onRequestQuote={() => onRequestQuote('General Partnership')}
       />
 
-      {/* Download Product Catalogue */}
+      {/* Download Product Brochure */}
       <DownloadCatalogueSection />
 
       {/* Industries Section */}

@@ -239,7 +239,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestQuote }) =>
                   className="text-[10px] sm:text-xs text-white/90 hover:text-white font-bold inline-flex items-center gap-1 transition-colors leading-tight"
                 >
                   <FileText className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-                  <span className="line-clamp-2">Catalogue &rarr;</span>
+                  <span className="line-clamp-2">Brochure &rarr;</span>
                 </button>
               </li>
             </ul>

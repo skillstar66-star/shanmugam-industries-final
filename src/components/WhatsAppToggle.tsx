@@ -22,7 +22,7 @@ export const WhatsAppToggle: React.FC = () => {
   const [customMsg, setCustomMsg] = useState<string>('');
 
   const quickPrompts = [
-    'Product Price & Technical Catalog',
+    'Product Price & Technical Brochure',
     'Body Filler & Metal Paste Availability',
     'Wholesale Dealership Distribution',
     'Sample request for Body Shop',
